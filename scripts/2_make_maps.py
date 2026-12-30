@@ -3,6 +3,7 @@ import numpy as np
 from pathlib import Path
 from functools import reduce
 import os
+import shutil
 
 #import _json
 import json
@@ -27,6 +28,18 @@ from colormath import color_diff_matrix
 remake_maps = True
 include_flagged_confirmed = True
 resolutions = [3,2,4]
+
+# Basemap: OpenStreetMap needs no API key (CARTO's basemaps now do).
+# The CSS fades only the background tiles, not the hexagons drawn over them.
+# Keep these in sync with 4_update_maps.py, which patches already-made maps.
+OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+OSM_ATTR = '&copy; <a target="_blank" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+BASEMAP_STYLE = ("<style>body .leaflet-container {background: #fff;} "
+                 ".leaflet-tile-pane {filter: grayscale(1) opacity(0.45);}</style>")
+
+# Clickable legend. Every map loads this one file, so it must sit in the same folder.
+LEGEND_SCRIPT = '<script src="legend_filter.js" defer></script>'
+shutil.copy("map_assets/legend_filter.js", "../docs/maps/legend_filter.js")
 
 resources_dir = Path("../resources")
 sp_cell_df_dir = resources_dir.joinpath("sp_cell_dfs")
@@ -548,10 +561,11 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
     
     f = folium.Figure()
     map = folium.Map(location=[47, -122], zoom_start=5, 
-                     tiles="cartodbpositron", 
-                     #tiles=folium.TileLayer("cartodbpositron", no_wrap=True),
+                     tiles=OSM_TILES, attr=OSM_ATTR, max_zoom=18,
                      control_scale=True, world_copy_jump=True)
     f.add_child(map)
+    f.header.add_child(folium.Element(BASEMAP_STYLE))
+    f.header.add_child(folium.Element(LEGEND_SCRIPT))
 
     sp = sp_cell_df.columns[0]
     subspp = sp_cell_df.columns[1:]
