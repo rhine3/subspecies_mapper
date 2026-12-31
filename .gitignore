@@ -11,3 +11,5 @@ __pycache__/
 *.slurm
 *_testing.ipynb
 maps.zip
+/gbif_pilot/
+/gbif_data/
