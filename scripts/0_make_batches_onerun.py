@@ -51,13 +51,22 @@ with open("../resources/infraspecies_ebird.json") as f:
 resolutions = [2, 3, 4]
 
 def remove_duplicates(df):
-    """Remove any species sightings duplicated across groups
+    """Count each shared checklist once
+    
+    Of the copies of a sighting in a shared checklist, keeps one that eBird approved and that
+    names a subspecies, if there is one. Checklists that weren't shared have no group
+    identifier (an empty string, because of keep_default_na=False) and are all kept.
     
     Args:
         df: a slice of the eBird dataset in a dataframe
     """
-    # Remove duplicate checklists
-    return df[df['GROUP IDENTIFIER'].isnull() | ~df[df['GROUP IDENTIFIER'].notnull()].duplicated(subset=["GROUP IDENTIFIER", "SCIENTIFIC NAME"],keep='first')]
+    shared = df['GROUP IDENTIFIER'].fillna('') != ''
+    best_first = pd.DataFrame({
+        'approved': df['APPROVED'] == 1,
+        'named': df['SUBSPECIES SCIENTIFIC NAME'].fillna('') != '',
+    }).sort_values(['approved', 'named'], ascending=False, kind='stable').index
+    copies = df.loc[best_first].duplicated(subset=["GROUP IDENTIFIER", "SCIENTIFIC NAME"], keep='first')
+    return df[~shared | ~copies.reindex(df.index)]
 
 def filter_by_status(
     df,
