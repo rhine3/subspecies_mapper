@@ -1,0 +1,1629 @@
+{
+ "Acanthis flammea": {
+  "[flammea Group x hornemanni/exilipes]": "#6077b0",
+  "[flammea Group/cabaret]": "#a0c05c",
+  "rostrata/islandica": "#24d6f9",
+  "hornemanni": "#0606f9",
+  "cabaret": "#e09706",
+  "flammea": "#9afb6a",
+  "exilipes": "#bd0561",
+  "flammea/rostrata/islandica": "#5fe8b2",
+  "hornemanni/exilipes": "#6206ad",
+  "[flammea Group/hornemanni/exilipes]": "#6151af"
+ },
+ "Accipiter striatus": {
+  "[striatus Group]": "#e51919",
+  "erythronemius": "#19e5e5",
+  "ventralis": "#e5e519",
+  "chionogaster": "#75f08a",
+  "madrensis": "#0606f9",
+  "[velox Group]": "#bd05bd"
+ },
+ "Acrocephalus scirpaceus": {
+  "avicenniae": "#e51919",
+  "ammon": "#19e56b",
+  "[baeticatus Group]": "#bce519",
+  "fuscus": "#88aefc",
+  "scirpaceus": "#bc19e5"
+ },
+ "Aerospiza tachiro": {
+  "unduliventer/croizati": "#e00606",
+  "pembaensis": "#19e58e",
+  "lopezi": "#5319e5",
+  "tachiro": "#198ee5",
+  "sparsimfasciata": "#e0bb06",
+  "macroscelides": "#9afb6a",
+  "toussenelii/canescens": "#bd0561"
+ },
+ "Ammospiza maritima": {
+  "mirabilis": "#e51919",
+  "maritima/macgillivraii": "#19e5e5",
+  "nigrescens": "#7fe519",
+  "[sennetti Group]": "#d006f9"
+ },
+ "Anisognathus lacrymosus": {
+  "melanops": "#e51919",
+  "yariguierum": "#19e5e5",
+  "lacrymosus": "#e5e519",
+  "pallididorsalis": "#8af075",
+  "intensus": "#062ff9",
+  "[palpebrosus Group]": "#bd059e"
+ },
+ "Anser albifrons": {
+  "elgasi": "#f90657",
+  "gambelli/sponsa": "#19e5e5",
+  "albifrons": "#87ec55",
+  "flavirostris": "#a806f9"
+ },
+ "Anthoscopus caroli": {
+  "roccatii": "#e51919",
+  "[ansorgei Group]": "#19e56b",
+  "sylviella/sharpei": "#bce519",
+  "rankinei": "#196be5",
+  "[caroli Group]": "#bc19e5"
+ },
+ "Anthus cinnamomeus": {
+  "camaroonensis": "#e51919",
+  "eximius": "#19e56b",
+  "grotei": "#bce519",
+  "latistriatus": "#88aefc",
+  "[cinnamomeus Group]": "#bc19e5"
+ },
+ "Anthus similis": {
+  "bannermani": "#e51919",
+  "captus": "#19e5a1",
+  "arabicus": "#9afb6a",
+  "sokotrae": "#0606f9",
+  "yamethini": "#e07306",
+  "jerdoni/decaptus": "#57f906",
+  "similis/travancoriensis": "#47a1fa",
+  "chyuluensis": "#4747fa",
+  "[nivescens Group]": "#bd0580"
+ },
+ "Antigone canadensis": {
+  "pulla": "#e51919",
+  "nesiotes": "#19e56b",
+  "pratensis": "#bce519",
+  "canadensis": "#88aefc",
+  "tabida/rowani": "#bc19e5"
+ },
+ "Aplopelia larvata": {
+  "inornata": "#e51919",
+  "principalis": "#19e5e5",
+  "simplex": "#7fe519",
+  "larvata/bronzina": "#7f19e5"
+ },
+ "Ardea alba": {
+  "egretta": "#e51919",
+  "melanorhynchos": "#19e5e5",
+  "modesta": "#7fe519",
+  "alba": "#d006f9"
+ },
+ "Artemisiospiza belli": {
+  "clementeae": "#e51919",
+  "canescens": "#19e5e5",
+  "cinerea": "#75f08a",
+  "belli": "#7f19e5"
+ },
+ "Asio flammeus": {
+  "ponapensis": "#e51919",
+  "galapagoensis": "#19e5e5",
+  "[suinda Group]": "#e5e519",
+  "domingensis/portoricensis": "#13ae13",
+  "sandwichensis": "#1919e6",
+  "flammeus": "#bd059e"
+ },
+ "Asthenes dorbignyi": {
+  "dorbignyi/consobrina": "#f90657",
+  "arequipae": "#19e5e5",
+  "huancavelicae": "#73cf17",
+  "usheri": "#d006f9"
+ },
+ "Athene cunicularia": {
+  "[guadeloupensis Group]": "#cf1717",
+  "hypugaea/rostrata": "#19e58e",
+  "[tolimae Group]": "#5319e5",
+  "floridana": "#248ff9",
+  "nanodes/juninensis": "#f9d006",
+  "grallaria": "#61ae13",
+  "[cunicularia Group]": "#bd059e"
+ },
+ "Athene noctua": {
+  "spilogastra/somaliensis": "#e51919",
+  "bactriana": "#19e5e5",
+  "lilith": "#75f075",
+  "[noctua Group]": "#7f19e6"
+ },
+ "Aulacorhynchus albivitta": {
+  "lautus": "#e51919",
+  "atrogularis/dimidiatus": "#06e073",
+  "cyanolaemus": "#bce519",
+  "griseigularis": "#88aefc",
+  "albivitta/phaeolaemus": "#bc19e5"
+ },
+ "Aulacorhynchus prasinus": {
+  "wagleri": "#f9062f",
+  "[prasinus Group]": "#19e5e5",
+  "cognatus": "#75f08a",
+  "caeruleogularis": "#7f19e5"
+ },
+ "Automolus ochrolaemus": {
+  "auricularis": "#e51919",
+  "ochrolaemus": "#19e5e5",
+  "turdinus": "#7fe519",
+  "pallidigularis": "#bb06e0"
+ },
+ "Barnardius zonarius": {
+  "macgillivrayi": "#e51919",
+  "semitorquatus": "#19e5e5",
+  "zonarius": "#7fe519",
+  "barnardi": "#d006f9",
+  "semitorquatus x zonarius": "#4ce57f",
+  "zonarius x barnardi": "#a87689"
+ },
+ "Basileuterus culicivorus": {
+  "[culicivorus Group]": "#e51919",
+  "[cabanisi Group]": "#19e5e5",
+  "hypoleucus": "#57f906",
+  "[auricapilla Group]": "#5417cf"
+ },
+ "Basileuterus tristriatus": {
+  "sanlucasensis": "#e51919",
+  "tristriatus/baezae": "#19e5e5",
+  "pariae": "#f9d006",
+  "meridanus/bessereri": "#55ec55",
+  "auricularis": "#0606f9",
+  "daedalus": "#bd05bd"
+ },
+ "Branta bernicla": {
+  "(Gray-bellied)": "#f90657",
+  "nigricans": "#19e5e5",
+  "hrota": "#7fe519",
+  "bernicla": "#1736cf",
+  "bernicla x nigricans": "#188eda",
+  "hrota x nigricans": "#4ce57f"
+ },
+ "Branta hutchinsii": {
+  "hutchinsii": "#e51919",
+  "leucopareia": "#75c7f0",
+  "taverneri": "#2ff906",
+  "minima": "#5417cf"
+ },
+ "Buteo buteo": {
+  "bannermani": "#e51919",
+  "insularum": "#19e5e5",
+  "rothschildi": "#e5e519",
+  "arrigonii": "#55ec55",
+  "vulpinus/menetriesi": "#1919e5",
+  "buteo": "#bd059e"
+ },
+ "Buteo jamaicensis": {
+  "fumosus": "#e00606",
+  "socorroensis": "#6ab2fb",
+  "jamaicensis": "#0606f9",
+  "solitudinis": "#a1f391",
+  "costaricensis": "#13ae61",
+  "suttoni": "#2448f9",
+  "kemsiesi/hadropus": "#65fa47",
+  "umbrinus": "#7575f0",
+  "fuertesi": "#ae1395",
+  "abieticola": "#bd0542",
+  "calurus/alascensis": "#e07306",
+  "harlani": "#f9d006",
+  "borealis": "#19e5e5",
+  "kriderii": "#6105bd",
+  "calurus/abieticola": "#ce3c24"
+ },
+ "Cacomantis flabelliformis": {
+  "schistaceigularis": "#e51919",
+  "simus": "#19e5e5",
+  "[flabelliformis Group]": "#7fe519",
+  "pyrrophanus": "#d006f9"
+ },
+ "Calendulauda erythrochlamys": {
+  "erythrochlamys": "#e51919",
+  "cavei": "#19e5e5",
+  "patae": "#f9d006",
+  "barlowi": "#7f19e5"
+ },
+ "Calidris alpina": {
+  "arctica": "#e51919",
+  "hudsonia": "#19e5e5",
+  "pacifica/arcticola": "#f9d006",
+  "[sakhalina Group]": "#55ec55",
+  "alpina/centralis": "#1919e6",
+  "schinzii": "#bd059e"
+ },
+ "Calidris ptilocnemis": {
+  "quarta": "#e51919",
+  "ptilocnemis": "#19e5e5",
+  "tschuktschorum": "#87ec55",
+  "couesi": "#7f06f9",
+  "quarta/tschuktschorum/couesi": "#a45978"
+ },
+ "Cathartes aura": {
+  "[aura Group]": "#f9062f",
+  "ruficollis": "#19e5e5",
+  "jota": "#7fe519",
+  "[undescribed form]": "#7f19e5"
+ },
+ "Certhia americana": {
+  "americana/nigrescens": "#e51919",
+  "[occidentalis Group]": "#75c7f0",
+  "montana/idahoensis": "#f9d006",
+  "pernigra": "#06f957",
+  "albescens/alticola": "#1919e6",
+  "extima": "#e006bb"
+ },
+ "Chaetura cinereiventris": {
+  "phaeopygos": "#e51919",
+  "cinereiventris": "#19e5e5",
+  "[sclateri Group]": "#7fe519",
+  "occidentalis": "#9706e0"
+ },
+ "Chaetura vauxi": {
+  "aphanes": "#f9062f",
+  "vauxi": "#19e5e5",
+  "gaumeri": "#7fe519",
+  "[richmondi Group]": "#d006f9"
+ },
+ "Chalcites lucidus": {
+  "layardi": "#e51919",
+  "harterti": "#19e5e5",
+  "lucidus": "#73cf17",
+  "plagosus": "#d006f9"
+ },
+ "Chloephaga picta": {
+  "leucoptera": "#e51919",
+  "picta": "#19e5e5",
+  "(Bar-breasted)": "#f9d006",
+  "(White-breasted)": "#7f19e5"
+ },
+ "Chlorospingus flavopectus": {
+  "peruvianus": "#e00606",
+  "cinereocephalus": "#13ae61",
+  "punctulatus": "#2f06f9",
+  "bolivianus": "#d2e519",
+  "[venezuelanus Group]": "#75c7f0",
+  "albifrons": "#cb6afb",
+  "argentinus": "#a1f391",
+  "fulvigularis": "#e07306",
+  "[flavopectus Group]": "#06f957",
+  "[postocularis Group]": "#193ee5",
+  "ophthalmicus": "#bd0561"
+ },
+ "Cinnyris sovimanga": {
+  "sovimanga": "#e51919",
+  "apolis": "#19c3e6",
+  "aldabrensis": "#73cf17",
+  "abbotti/buchenorum": "#d006f9"
+ },
+ "Cisticola juncidis": {
+  "terrestris/uropygialis": "#e51919",
+  "brunniceps": "#19e5e5",
+  "[juncidis Group]": "#7fe519",
+  "[tinnabulans Group]": "#7f19e5"
+ },
+ "Cisticola robustus": {
+  "santae": "#e51919",
+  "robustus/schraderi": "#19e56b",
+  "omo": "#bce519",
+  "nuchalis/awemba": "#4783fa",
+  "angolensis": "#7306e0"
+ },
+ "Cistothorus palustris": {
+  "tolucensis": "#e51919",
+  "griseus": "#06f980",
+  "[palustris Group]": "#bce519",
+  "[paludicola Group]": "#88aefc",
+  "[plesius Group]": "#bc19e5"
+ },
+ "Cistothorus platensis": {
+  "alticola": "#e00606",
+  "tucumanus": "#19e5e5",
+  "[elegans Group]": "#80f906",
+  "hornensis/falklandicus": "#4e06e0",
+  "platensis/polyglottus": "#e9ad35",
+  "minimus": "#13ae61",
+  "aequatorialis": "#6a6afb",
+  "graminicola": "#bd0580"
+ },
+ "Clibanornis rubiginosus": {
+  "[rubiginosus Group]": "#e51919",
+  "cinnamomeigula": "#19e56b",
+  "watkinsi": "#bce519",
+  "[obscurus Group]": "#759ef0",
+  "[nigricauda Group]": "#bc19e5"
+ },
+ "Coeligena violifer": {
+  "dichroura": "#e51919",
+  "violifer": "#19e5e5",
+  "albicaudata": "#75f08a",
+  "osculans": "#7f19e5"
+ },
+ "Coereba flaveola": {
+  "lowii": "#e00606",
+  "laurae/melanornis": "#19e5e5",
+  "bahamensis": "#f9d006",
+  "[portoricensis Group]": "#6547fa",
+  "caboti": "#e07306",
+  "[flaveola Group]": "#9afb6a",
+  "[luteola Group]": "#13ae61",
+  "[bartholemica Group]": "#6a9afb",
+  "aterrima": "#0606f9",
+  "atrata": "#cf1791"
+ },
+ "Colaptes auratus": {
+  "gundlachi": "#bf47fa",
+  "chrysocaulosus": "#6afb9a",
+  "auratus/luteus": "#e5c819",
+  "[cafer Group]": "#e51919",
+  "luteus x cafer": "#e57019"
+ },
+ "Colinus virginianus": {
+  "graysoni/nigripectus": "#e51919",
+  "[virginianus Group]": "#19e5e5",
+  "[coyoleos Group]": "#7fe519",
+  "[pectoralis Group]": "#d006f9"
+ },
+ "Columba livia": {
+  "dakhlae": "#e51919",
+  "butleri": "#19e5bc",
+  "schimperi": "#7b13ae",
+  "gymnocycla": "#f9d006",
+  "targia": "#137bae",
+  "palaestinae": "#88c2fc",
+  "atlantis": "#bd0561",
+  "neglecta": "#eca155",
+  "intermedia": "#ec556e",
+  "gaddi": "#a1fa47",
+  "canariensis": "#6afb9a",
+  "nigricans": "#19bce5",
+  "(Feral Pigeon)": "#0606f9",
+  "livia": "#6a6afb",
+  "(Wild type)": "#f90606"
+ },
+ "Coracina personata": {
+  "pollens": "#e51919",
+  "floris": "#19e5e5",
+  "sumbensis": "#e5e519",
+  "personata": "#55ec55",
+  "unimoda": "#1919e5",
+  "alfrediana": "#d624f9"
+ },
+ "Cryptolybia olivacea": {
+  "belcheri": "#e51919",
+  "woodwardi": "#19e56b",
+  "rungweensis": "#bce519",
+  "howelli": "#88aefc",
+  "olivacea": "#c319e6"
+ },
+ "Curruca curruca": {
+  "althaea": "#f9d006",
+  "margelanica": "#47fa65",
+  "curruca/blythi": "#e61919",
+  "minula": "#889bfc",
+  "halimodendri": "#7f06f9",
+  "curruca/blythi/halimodendri": "#b21089",
+  "curruca/minula": "#b75a8a",
+  "minula/margelanica": "#68cab0",
+  "curruca/althaea": "#f07410",
+  "curruca/minula/althaea": "#cd815e"
+ },
+ "Cyanocitta stelleri": {
+  "[coronata Group]": "#f90657",
+  "[diademata Group]": "#19e5e5",
+  "[stelleri Group]": "#87ec55",
+  "annectens": "#7f06f9"
+ },
+ "Cyclarhis gujanensis": {
+  "[virenticeps Group]": "#e51919",
+  "insularis": "#19e56b",
+  "ochrocephala": "#bce519",
+  "[gujanensis Group]": "#759ef0",
+  "viridis/cearensis": "#bc19e5"
+ },
+ "Cyphorhinus arada": {
+  "salvini": "#e51919",
+  "transfluvialis": "#19e5e5",
+  "arada": "#e5e519",
+  "modulator": "#55ec55",
+  "griseolateralis": "#1919e6",
+  "interpositus": "#bd0580"
+ },
+ "Daphoenositta chrysoptera": {
+  "striata": "#e51919",
+  "leucoptera": "#19e56b",
+  "leucocephala": "#bce519",
+  "pileata": "#4783fa",
+  "chrysoptera": "#bd059e"
+ },
+ "Dendrocolaptes certhia": {
+  "certhia": "#e51919",
+  "radiolatus": "#19e58e",
+  "medius": "#5319e5",
+  "juruanus/polyzonus": "#198ee5",
+  "retentus": "#e9ad35",
+  "ridgwayi": "#80f906",
+  "concolor": "#bd0580"
+ },
+ "Dendrocopos major": {
+  "poelzami": "#e51919",
+  "japonicus": "#19e5e5",
+  "cabanisi/stresemanni": "#e5e519",
+  "numidus/mauritanus": "#55ec55",
+  "canariensis/thanneri": "#1919e6",
+  "[major Group]": "#bd059e"
+ },
+ "Dicaeum trigonostigma": {
+  "[trigonostigma Group]": "#e51919",
+  "sibutuense/assimile": "#35e971",
+  "[sibuyanicum Group]": "#bce519",
+  "[cinereigulare Group]": "#759ef0",
+  "xanthopygium/dorsale": "#bc19e5"
+ },
+ "Dicrurus bracteatus": {
+  "buruensis": "#e0062a",
+  "amboinensis": "#19e5a1",
+  "laemostictus": "#61ae13",
+  "meeki": "#6547fa",
+  "longirostris": "#fbcb6a",
+  "[bracteatus Group]": "#57f906",
+  "carbonarius": "#47a1fa",
+  "morotensis": "#0606f9",
+  "atrocaeruleus": "#bd0580"
+ },
+ "Dicrurus densus": {
+  "sumbae": "#e51919",
+  "densus": "#19e5e5",
+  "kuehni": "#e5e519",
+  "megalornis": "#55ec55",
+  "vicinus": "#0606f9",
+  "bimaensis": "#bd05bd"
+ },
+ "Dicrurus hottentottus": {
+  "viridinitens": "#e00606",
+  "borneensis": "#19e5e5",
+  "leucops/banggaiensis": "#9afb6a",
+  "suluensis": "#7f19e5",
+  "hottentottus/brevirostris": "#e0bb06",
+  "jentincki/faberi": "#13ae61",
+  "guillemardi": "#8888fc",
+  "pectoralis": "#bd0580"
+ },
+ "Dicrurus leucophaeus": {
+  "stigmatops": "#e00606",
+  "[periophthalmicus Group]": "#19e5e5",
+  "innexus": "#6a9afb",
+  "[longicaudatus Group]": "#5706f9",
+  "salangensis": "#e09706",
+  "leucogenis": "#9afb6a",
+  "[longicaudatus Group/leucophaeus Group]": "#8a06ad",
+  "[leucophaeus Group]": "#bd0561",
+  "innexus/leucogenis/salangensis": "#a1b979"
+ },
+ "Diglossa mystacalis": {
+  "albilinea": "#e51919",
+  "mystacalis": "#19e5e5",
+  "unicincta": "#7fe519",
+  "pectoralis": "#d006f9"
+ },
+ "Dryobates villosus": {
+  "extimus": "#e00606",
+  "jardinii/sanctorum": "#19e56b",
+  "[villosus Group]": "#bce519",
+  "[harrisi Group]": "#88aefc",
+  "orius/icastus": "#bc19e5"
+ },
+ "Dumetia atriceps": {
+  "atriceps": "#e51919",
+  "bourdilloni": "#6acbfb",
+  "siccata": "#73cf17",
+  "nigrifrons": "#d006f9"
+ },
+ "Epinecrophylla haematonota": {
+  "pyrrhonota": "#19e519",
+  "haematonota": "#1919e5",
+  "fjeldsaai": "#e51919",
+  "fjeldsaai x haematonota": "#7f197f"
+ },
+ "Eremophila alpestris": {
+  "atlas": "#e00606",
+  "peregrina": "#19e5ad",
+  "[penicillata Group]": "#2f06f9",
+  "[longirostris Group]": "#fbcb6a",
+  "[chrysolaema Group]": "#55baec",
+  "flava": "#7b13ae",
+  "brandti": "#80f906",
+  "enertera": "#fb6a6a",
+  "[alpestris Group]": "#61ae13",
+  "[strigata Group]": "#4765fa",
+  "[occidentalis Group]": "#bd0561"
+ },
+ "Falco columbarius": {
+  "pallidus": "#e00606",
+  "[aesalon Group]": "#19e56b",
+  "suckleyi": "#bce519",
+  "richardsonii": "#889bfc",
+  "columbarius": "#bb06e0"
+ },
+ "Falco peregrinus": {
+  "madens": "#e00606",
+  "macropus": "#19e5e5",
+  "radama": "#0657f9",
+  "minor": "#a1f391",
+  "cassini": "#47fa47",
+  "ernesti/nesiotes": "#ae1395",
+  "pealei": "#13ae61",
+  "peregrinator": "#8888fc",
+  "babylonicus": "#8005bd",
+  "brookei": "#bd0542",
+  "anatum": "#e07306",
+  "pelegrinoides": "#f9d006",
+  "[peregrinus Group]": "#6acbfb",
+  "calidus/tundrius": "#0606f9"
+ },
+ "Falco sparverius": {
+  "fernandensis": "#e00606",
+  "[cinnamominus Group]": "#19e58e",
+  "caribaearum": "#5319e5",
+  "sparverioides": "#47a1fa",
+  "dominicensis": "#e0bb06",
+  "paulus": "#9afb6a",
+  "[sparverius Group]": "#bd0580"
+ },
+ "Falco tinnunculus": {
+  "neglectus/alexandri": "#e51919",
+  "canariensis/dacotiae": "#19e5e5",
+  "rufescens": "#8af075",
+  "[tinnunculus Group]": "#7f19e5"
+ },
+ "Fulica americana": {
+  "columbiana": "#e51919",
+  "(White-shielded)": "#19e5e5",
+  "americana": "#f9d006",
+  "(Red-shielded)": "#7f19e5"
+ },
+ "Fulica ardesiaca": {
+  "ardesiaca": "#e51919",
+  "atrura": "#75c7f0",
+  "(Yellow-billed)": "#06f980",
+  "(White-billed)": "#7f19e6"
+ },
+ "Fulvetta vinipectus": {
+  "ripponi": "#e51919",
+  "bieti/perstriata": "#19e5e5",
+  "valentinae": "#e5e519",
+  "austeni": "#a1f391",
+  "vinipectus/kangrae": "#1919e6",
+  "chumbiensis": "#bd059e"
+ },
+ "Garrulus glandarius": {
+  "[japonicus Group]": "#e00606",
+  "leucotis/oatesi": "#19e5e5",
+  "[cervicalis Group]": "#9afb6a",
+  "[bispecularis Group]": "#7f19e5",
+  "[brandtii Group]": "#e0bb06",
+  "[glandarius Group]": "#13ae61",
+  "hyrcanus": "#8888fc",
+  "[atricapillus Group]": "#bd0580"
+ },
+ "Geokichla citrina": {
+  "albogularis/andamanensis": "#e51919",
+  "[aurimacula Group]": "#19e5e5",
+  "cyanota": "#7fe519",
+  "[citrina Group]": "#d006f9"
+ },
+ "Geositta cunicularia": {
+  "fissirostris": "#e51919",
+  "[cunicularia Group]": "#19e56b",
+  "deserticolor": "#bce519",
+  "[frobeni Group]": "#5587ec",
+  "georgei": "#a806f9"
+ },
+ "Geothlypis trichas": {
+  "[trichas Group]": "#e51919",
+  "chapalensis": "#19e680",
+  "insperata": "#bce519",
+  "[arizela Group]": "#88aefc",
+  "[melanops Group]": "#bc19e5"
+ },
+ "Geranoaetus polyosoma": {
+  "exsul": "#e51919",
+  "(Puna)": "#19e5e5",
+  "polyosoma": "#7fe519",
+  "(Red-backed)": "#1736cf"
+ },
+ "Glaucidium capense": {
+  "scheffleri": "#e51919",
+  "capense/ngamiense": "#19e5e5",
+  "etchecopari": "#7fe519",
+  "castaneum": "#7f19e5"
+ },
+ "Glaucidium gnoma": {
+  "hoskinsii": "#e51919",
+  "cobanense": "#19e56b",
+  "gnoma": "#bce519",
+  "[californicum Group]": "#5587ec",
+  "pinicola": "#a806f9"
+ },
+ "Glyphorynchus spirurus": {
+  "[cuneatus Group]": "#e51919",
+  "albigularis": "#19e5e5",
+  "[pectoralis Group]": "#57f906",
+  "[spirurus Group]": "#7f19e5"
+ },
+ "Grallaria guatimalensis": {
+  "[guatimalensis Group]": "#e51919",
+  "princeps/chocoensis": "#19e5e5",
+  "aripoensis": "#e5e519",
+  "roraimae": "#3ce619",
+  "regulus/carmelitae": "#1919e5",
+  "sororia": "#bd059e"
+ },
+ "Gymnorhina tibicen": {
+  "papuana": "#e51919",
+  "dorsalis": "#19e56b",
+  "hypoleuca": "#bce519",
+  "[tibicen Group]": "#88aefc",
+  "telonocua/tyrannica": "#a806f9",
+  "[tibicen Group] x dorsalis": "#50cab4",
+  "[tibicen Group] x telonocua/tyrannica": "#985afa"
+ },
+ "Habia rubica": {
+  "[rubra Group]": "#e51919",
+  "[rubicoides Group]": "#06e073",
+  "affinis/rosea": "#bce519",
+  "perijana": "#196be5",
+  "rubica/bahiae": "#bc19e5"
+ },
+ "Hellmayrea gularis": {
+  "brunneidorsalis": "#e51919",
+  "rufiventris": "#19e5e5",
+  "gularis": "#7fe519",
+  "cinereiventris": "#d006f9"
+ },
+ "Henicorhina leucophrys": {
+  "[mexicana Group]": "#e00606",
+  "manastarae": "#19e5e5",
+  "meridana": "#80f906",
+  "venezuelensis": "#4e06e0",
+  "bangsi": "#e9ad35",
+  "hilaris": "#13ae61",
+  "brunneiceps": "#4765fa",
+  "leucophrys/boliviana": "#bd0580"
+ },
+ "Henicorhina leucosticta": {
+  "inornata/eucharis": "#e51919",
+  "[prostheleuca Group]": "#19e5e5",
+  "[leucosticta Group]": "#7fe519",
+  "pittieri/costaricensis": "#062ae0"
+ },
+ "Himantopus mexicanus": {
+  "knudseni": "#e51919",
+  "melanurus": "#19e5e5",
+  "mexicanus": "#7fe519",
+  "mexicanus x melanurus": "#4ce57f"
+ },
+ "Hirundo rustica": {
+  "erythrogaster": "#e51919",
+  "savignii": "#75c7f0",
+  "tytleri": "#e5e519",
+  "gutturalis/mandschurica": "#24f96b",
+  "transitiva": "#0606f9",
+  "rustica": "#bd05bd"
+ },
+ "Hylopezus perspicillatus": {
+  "periophthalmicus": "#e51919",
+  "pallidior": "#19e56b",
+  "perspicillatus": "#bce519",
+  "intermedius": "#88aefc",
+  "lizanoi": "#bc19e5"
+ },
+ "Hypsipetes leucocephalus": {
+  "perniger": "#e51919",
+  "nigerrimus": "#19e56b",
+  "[psaroides Group]": "#bce519",
+  "[leucocephalus Group]": "#4783fa",
+  "sinensis/ambiens": "#bd059e"
+ },
+ "Junco hyemalis": {
+  "dorsalis": "#bd2405",
+  "aikeni": "#24d6f9",
+  "hyemalis/carolinensis": "#5706f9",
+  "cismontanus": "#067ff9",
+  "caniceps": "#f9d006",
+  "[oreganus Group]": "#9bfc88",
+  "mearnsi": "#f90657",
+  "[oreganus Group] x mearnsi": "#ca8170",
+  "mearnsi x aikeni": "#8e6ea8",
+  "[oreganus Group] x caniceps": "#cae647",
+  "mearnsi x caniceps": "#f96b2e",
+  "caniceps x dorsalis": "#db7a06",
+  "hyemalis/carolinensis/cismontanus": "#2e42f9"
+ },
+ "Lanius excubitor": {
+  "uncinatus": "#e51919",
+  "[elegans Group]": "#19e5e5",
+  "[excubitor Group]": "#e5e519",
+  "lahtora": "#6eec55",
+  "aucheri/buryi": "#1919e6",
+  "pallidirostris": "#bd0580"
+ },
+ "Lanius schach": {
+  "[nasutus Group]": "#e51919",
+  "bentet": "#19e5e5",
+  "erythronotus/caniceps": "#e5e519",
+  "schach": "#8af075",
+  "schach x tricolor": "#ad7bb7",
+  "tricolor/longicaudatus": "#d006f9"
+ },
+ "Larus dominicanus": {
+  "judithae": "#e51919",
+  "melisandae": "#19e56b",
+  "vetula": "#bce519",
+  "dominicanus": "#4783fa",
+  "austrinus": "#7306e0"
+ },
+ "Larus fuscus": {
+  "taimyrensis": "#e51919",
+  "barabensis": "#19e5e5",
+  "graellsii": "#f9a806",
+  "fuscus": "#75f075",
+  "intermedius": "#2f06f9",
+  "heuglini": "#d624f9",
+  "intermedius/graellsii": "#945780"
+ },
+ "Larus glaucoides": {
+  "thayeri x glaucoides/kumlieni": "#66a4a8",
+  "thayeri": "#19e5e5",
+  "glaucoides": "#e5c319",
+  "kumlieni": "#8005bd",
+  "thayeri/kumlieni": "#4c75d1",
+  "kumlieni/glaucoides": "#b2646b"
+ },
+ "Leiothlypis celata": {
+  "celata": "#e51919",
+  "sordida": "#75c7f0",
+  "orestera": "#f9d006",
+  "lutescens": "#7f19e5",
+  "celata/orestera": "#ef7410"
+ },
+ "Leptasthenura aegithaloides": {
+  "pallida": "#e51919",
+  "berlepschi": "#19e5e5",
+  "grisescens": "#80f906",
+  "aegithaloides": "#7317cf"
+ },
+ "Leptocoma aspasia": {
+  "talautensis/sangirensis": "#e61919",
+  "grayi": "#19e5e5",
+  "porphyrolaema": "#9afb6a",
+  "chlorolaema": "#2f06f9",
+  "[corinna Group]": "#e0bb06",
+  "[aspasioides Group]": "#13ae61",
+  "[aspasia Group]": "#194ce5",
+  "[undescribed form]": "#e519b2"
+ },
+ "Leucocarbo atriceps": {
+  "atriceps": "#f90657",
+  "albiventer": "#19e5e5",
+  "(Blue-eyed)": "#80f906",
+  "(King)": "#3535e9"
+ },
+ "Leucosticte tephrocotis": {
+  "umbrina": "#e04e06",
+  "griseonucha": "#19e5e5",
+  "littoralis": "#55ec6e",
+  "[tephrocotis Group]": "#5706f9",
+  "littoralis x [tephrocotis Group]": "#5679b4"
+ },
+ "Limosa limosa": {
+  "bohaii": "#f90657",
+  "melanuroides": "#19e5e5",
+  "islandica": "#75f08a",
+  "limosa": "#7f19e5"
+ },
+ "Loxia curvirostra": {
+  "poliogyna": "#bd2405",
+  "mariae": "#19e5e5",
+  "altaiensis": "#7b13ae",
+  "tianschanica": "#a1fa47",
+  "himalayensis": "#f9d006",
+  "meridionalis": "#8888fc",
+  "luzoniensis": "#ae1395",
+  "guillemardi": "#6afb9a",
+  "balearica": "#13ae61",
+  "japonica": "#4747fa",
+  "corsicana": "#5706f9",
+  "mesamericana": "#bd0542",
+  "(type A)": "#d0e519",
+  "(type B)": "#47ae13",
+  "(type C)": "#88c2fc",
+  "curvirostra": "#b26afb",
+  "(type D)": "#19e564",
+  "(type E)": "#19e5c5",
+  "(type F)": "#19a5e5",
+  "(type 7)": "#6105bd",
+  "(type X)": "#e0062a",
+  "(type 6)": "#e07306",
+  "pusilla": "#ecba55",
+  "(type 1)": "#57f906",
+  "grinnelli": "#d0e519",
+  "(type 8)": "#f95706",
+  "percna": "#19e5a5",
+  "stricklandi": "#06f957",
+  "(type 10)": "#9bfc88",
+  "sitkensis": "#1395ae",
+  "(type 5)": "#1361ae",
+  "(type 12)": "#0657f9",
+  "minor": "#0606f9",
+  "(type 3)": "#fb6a6a",
+  "bendirei": "#d006f9",
+  "benti": "#e291f3",
+  "(type 4)": "#bd0561",
+  "(type 2)": "#f90606"
+ },
+ "Luscinia svecica": {
+  "magna": "#e51919",
+  "azuricollis": "#19e5e5",
+  "[svecica Group]": "#73cf17",
+  "cyanecula/namnetum": "#d006f9"
+ },
+ "Lyncornis macrotis": {
+  "cerviniceps/bourdilloni": "#e51919",
+  "jacobsoni": "#19e5e5",
+  "macrotis": "#7fe519",
+  "macropterus": "#7f19e5"
+ },
+ "Macropygia ruficeps": {
+  "engelbachi": "#e51919",
+  "simalurensis": "#19e5a1",
+  "sumatrana": "#61ae13",
+  "ruficeps": "#0606f9",
+  "malayana": "#fbcb6a",
+  "nana": "#57f906",
+  "assimilis": "#1791cf",
+  "orientalis": "#b224f9",
+  "[undescribed form]": "#bd0561"
+ },
+ "Melospiza melodia": {
+  "[mexicana Group]": "#e00606",
+  "sanaka/maxima": "#13ae61",
+  "melodia/atlantica": "#f9d006",
+  "[fallax Group]": "#826afb",
+  "[rufina Group]": "#e07306",
+  "montana/merrilli": "#06f957",
+  "pusillula": "#91c2f3",
+  "samuelsis": "#7f06f9",
+  "[heermanni Group]": "#bd0561"
+ },
+ "Metallura tyrianthina": {
+  "districta": "#e51919",
+  "tyrianthina/quitensis": "#19e5e5",
+  "smaragdinicollis": "#e5e519",
+  "septentrionalis": "#55ec6e",
+  "chloropogon": "#0606f9",
+  "oreopola": "#bd059e"
+ },
+ "Metallura williami": {
+  "recisa": "#e51919",
+  "williami": "#19e5e5",
+  "atrigularis": "#75f08a",
+  "primolina": "#7f19e5"
+ },
+ "Microrhopias quixensis": {
+  "nigriventris": "#e00606",
+  "microstictus": "#19e58e",
+  "[boucardi Group]": "#5319e5",
+  "albicauda/intercedens": "#47a1fa",
+  "quixensis": "#e0bb06",
+  "emiliae": "#9afb6a",
+  "bicolor": "#bd0561"
+ },
+ "Mionectes oleagineus": {
+  "pacificus": "#e51919",
+  "assimilis": "#19e5e5",
+  "parcus": "#57f906",
+  "[oleagineus Group]": "#7f19e5"
+ },
+ "Monarcha castaneiventris": {
+  "erythrostictus": "#f90657",
+  "castaneiventris/obscurior": "#19e5e5",
+  "ugiensis": "#61ae13",
+  "megarhynchus": "#a806f9"
+ },
+ "Monticola solitarius": {
+  "solitarius/longirostris": "#7fe519",
+  "madoci": "#19e5e5",
+  "philippensis": "#e51919",
+  "pandoo": "#195de6",
+  "pandoo x philippensis": "#7f3b80"
+ },
+ "Motacilla alba": {
+  "subpersonata": "#e00606",
+  "baicalensis": "#19e5a1",
+  "personata": "#f9d006",
+  "lugens": "#826afb",
+  "yarrellii": "#f98006",
+  "alboides": "#9afb6a",
+  "alba/dukhunensis": "#91b1f3",
+  "ocularis": "#7f06f9",
+  "leucopsis": "#bd0580",
+  "lugens x leucopsis": "#a038be",
+  "leucopsis x alboides": "#ac8075",
+  "alba/dukhunensis/baicalensis": "#55cbca",
+  "ocularis/lugens": "#8038fa"
+ },
+ "Motacilla flava": {
+  "(xanthophrys intergrade)": "#bd0580",
+  "leucocephala": "#19e5e5",
+  "pygmaea": "#6105bd",
+  "(dombrowskii intergrade)": "#f9d006",
+  "lutea": "#4765fa",
+  "(superciliaris intergrade)": "#1791cf",
+  "beema": "#91f391",
+  "[cinereocapilla Group]": "#a631a9",
+  "flavissima": "#0606f9",
+  "cinereocapilla": "#bd0542",
+  "iberiae": "#d588fc",
+  "feldegg": "#f98006",
+  "thunbergi": "#47fa47",
+  "flava": "#f90606",
+  "flavissima x flava": "#800680",
+  "flavissima/lutea": "#2636fa",
+  "flava/beema": "#c57c4c"
+ },
+ "Myiarchus tuberculifer": {
+  "tuberculifer/pallidus": "#e51919",
+  "nigriceps/atriceps": "#75c7f0",
+  "olivascens": "#06f906",
+  "[lawrenceii Group]": "#7f19e5"
+ },
+ "Myiarchus tyrannulus": {
+  "tyrannulus/bahiae": "#e51919",
+  "brachyurus": "#19e5e5",
+  "magister": "#7fe519",
+  "[cooperi Group]": "#d006f9"
+ },
+ "Numenius phaeopus": {
+  "hudsonicus": "#e51919",
+  "alboaxillaris": "#24f96b",
+  "phaeopus": "#bce519",
+  "variegatus/rogachevae": "#196be5",
+  "[phaeopus Group]": "#53c378"
+ },
+ "Numida meleagris": {
+  "sabyi": "#e51919",
+  "galeatus": "#19e56b",
+  "[mitratus Group]": "#bce519",
+  "meleagris/somaliensis": "#889bfc",
+  "reichenowi": "#bb06e0"
+ },
+ "Nycticorax nycticorax": {
+  "falklandicus": "#e51919",
+  "obscurus": "#19e5e5",
+  "nycticorax": "#7fe519",
+  "hoactli": "#d006f9"
+ },
+ "Oriolus chinensis": {
+  "[chinensis Group]": "#e51919",
+  "melanisticus": "#75c7f0",
+  "diffusus": "#e9cb35",
+  "broderipi/boneratensis": "#24f98f",
+  "[maculatus Group]": "#0606f9",
+  "[frontalis Group]": "#d624f9"
+ },
+ "Orthorhyncus cristatus": {
+  "ornatus": "#bd0561",
+  "exilis": "#19e5e5",
+  "cristatus": "#87ec55",
+  "emigrans": "#7f06f9"
+ },
+ "Pandion haliaetus": {
+  "cristatus": "#e51919",
+  "haliaetus": "#19e5e5",
+  "carolinensis": "#7fe519",
+  "ridgwayi": "#d006f9"
+ },
+ "Pardalotus striatus": {
+  "[melanocephalus Group]": "#e51919",
+  "striatus": "#47bffa",
+  "substriatus": "#7fe519",
+  "ornatus": "#1736cf"
+ },
+ "Parus cinereus": {
+  "okinawae": "#e51919",
+  "[cinereus Group]": "#19e5e5",
+  "nigriloris": "#e5e519",
+  "amamiensis": "#55ec55",
+  "commixtus": "#0606f9",
+  "[minor Group]": "#bd05bd"
+ },
+ "Passerculus sandwichensis": {
+  "sanctorum": "#e51919",
+  "princeps": "#06f980",
+  "[sandwichensis Group]": "#bce519",
+  "[guttatus Group]": "#6ab2fb",
+  "rostratus/atratus": "#bc19e5"
+ },
+ "Passerella iliaca": {
+  "iliaca/zaboria": "#e51919",
+  "[schistacea Group]": "#06f980",
+  "[megarhyncha Group]": "#bce519",
+  "[unalaschcensis Group]": "#196be5",
+  "[unalaschcensis Group] x zaboria": "#7f427f"
+ },
+ "Pelecanus occidentalis": {
+  "urinator": "#f90657",
+  "californicus": "#19e5e5",
+  "occidentalis/murphyi": "#7fe519",
+  "carolinensis": "#d006f9"
+ },
+ "Pericrocotus speciosus": {
+  "exul/siebersi": "#e51919",
+  "[speciosus Group]": "#19e5e5",
+  "[marchesae Group]": "#7fe519",
+  "leytensis/novus": "#d006f9"
+ },
+ "Periparus ater": {
+  "ledouci/atlas": "#e51919",
+  "cypriotes": "#19e5e5",
+  "britannicus/hibernicus": "#f9d006",
+  "ptilosus/kuatunensis": "#7f19e5",
+  "[phaeonotus Group]": "#e07306",
+  "[ater Group]": "#6afb6a",
+  "melanolophus": "#8a75f0",
+  "[aemodius Group]": "#bd0580"
+ },
+ "Phaethon lepturus": {
+  "europae": "#e51919",
+  "dorotheae": "#19e5e5",
+  "ascensionis": "#e5e519",
+  "catesbyi": "#05bd24",
+  "fulvus": "#1919e6",
+  "lepturus": "#bd059e"
+ },
+ "Phalacrocorax carbo": {
+  "novaehollandiae": "#e51919",
+  "lucidus": "#06e073",
+  "maroccanus": "#bce519",
+  "carbo": "#91b1f3",
+  "sinensis/hanedae": "#bc19e5",
+  "carbo/sinensis": "#a665ec"
+ },
+ "Pheucticus aureoventris": {
+  "meridensis": "#e51919",
+  "crissalis": "#19e5e5",
+  "uropygialis/terminalis": "#57f906",
+  "aureoventris": "#7f19e5"
+ },
+ "Philemon buceroides": {
+  "buceroides/neglectus": "#e51919",
+  "gordoni/ammitophilus": "#19e5e5",
+  "yorki": "#8fe935",
+  "novaeguineae": "#7f19e6"
+ },
+ "Phyllomyias griseiceps": {
+  "caucae": "#e51919",
+  "pallidiceps": "#19e5e5",
+  "cristatus": "#80e619",
+  "griseiceps": "#bb06e0"
+ },
+ "Phylloscopus poliocephalus": {
+  "suaramerdu": "#e61919",
+  "emilsalimi": "#19e5a1",
+  "henrietta": "#9afb6a",
+  "ceramensis": "#0606f9",
+  "avicola": "#e07306",
+  "[poliocephalus Group]": "#57f906",
+  "[matthiae Group]": "#1791cf",
+  "everetti": "#a119e5",
+  "waterstradti": "#bd0561"
+ },
+ "Piaya cayana": {
+  "mexicana": "#e0062a",
+  "thermophila": "#06d0f9",
+  "nigricrissa": "#75f08a",
+  "[cayana Group]": "#7f19e5"
+ },
+ "Piculus chrysochloros": {
+  "xanthochlorus": "#e51919",
+  "paraensis": "#19e5e5",
+  "polyzonus": "#e5e519",
+  "capistratus": "#55ec55",
+  "chrysochloros": "#2f06f9",
+  "laemostictus": "#d624f9"
+ },
+ "Picumnus exilis": {
+  "pernambucensis": "#e51919",
+  "exilis": "#19e5e5",
+  "undulatus": "#75f075",
+  "buffonii": "#7f19e6"
+ },
+ "Picus chlorolophus": {
+  "citrinocristatus/longipennis": "#e51919",
+  "rodgeri/vanheysti": "#19e5e5",
+  "[chlorolophus Group]": "#7fe519",
+  "chlorigaster/wellsi": "#7f19e6"
+ },
+ "Pinicola enucleator": {
+  "californica": "#e51919",
+  "[enucleator Group]": "#19e5e5",
+  "leucura": "#e5e519",
+  "montana": "#55ec55",
+  "carlottae": "#1919e6",
+  "flammula": "#bd059e"
+ },
+ "Pipilo maculatus": {
+  "socorroensis": "#e51919",
+  "macronyx": "#19e680",
+  "[oregonus Group]": "#bce519",
+  "arcticus": "#759ef0",
+  "[maculatus Group]": "#bb06e0"
+ },
+ "Pitta sordida": {
+  "sanghirana": "#e51919",
+  "cucullata": "#19e5e5",
+  "sordida/palawanensis": "#57f906",
+  "mulleri/bangkana": "#7f19e5"
+ },
+ "Platycercus elegans": {
+  "[elegans Group]": "#e51919",
+  "adelaidae/subadelaidae": "#2ff906",
+  "flaveolus": "#1919e5",
+  "[elegans Group] x flaveolus": "#7f197f"
+ },
+ "Platysteira concreta": {
+  "kungwensis": "#e51919",
+  "ansorgei": "#19e5e5",
+  "concreta": "#8af075",
+  "graueri": "#7f19e6"
+ },
+ "Plocepasser mahali": {
+  "melanorhynchus": "#e51919",
+  "pectoralis": "#19e5e5",
+  "ansorgei": "#57f906",
+  "mahali": "#5417cf"
+ },
+ "Ploceus baglafecht": {
+  "reichenowi": "#e51919",
+  "[stuhlmanni Group]": "#47bffa",
+  "[baglafecht Group]": "#7fe519",
+  "emini": "#1736cf"
+ },
+ "Ploceus cucullatus": {
+  "spilonotus": "#e51919",
+  "collaris": "#19e5e5",
+  "nigriceps/graueri": "#8af075",
+  "[cucullatus Group]": "#7f19e6"
+ },
+ "Polioptila plumbea": {
+  "parvirostris": "#e51919",
+  "atricapilla": "#19e56b",
+  "plumbiceps/anteocularis": "#bce519",
+  "innotata": "#759ef0",
+  "plumbea": "#bc19e5"
+ },
+ "Pseudastur albicollis": {
+  "albicollis": "#e51919",
+  "ghiesbreghti": "#19e5e5",
+  "williaminae": "#75f075",
+  "costaricensis": "#7f19e6"
+ },
+ "Pseudopipra pipra": {
+  "anthracina": "#e51919",
+  "cephaleucos": "#19e5e5",
+  "pipra": "#8ff924",
+  "[microlopha Group]": "#2f06f9",
+  "comata/occulta": "#e07306",
+  "unica/bolivari": "#55ec87",
+  "minima": "#194ce5",
+  "coracina": "#bd0580"
+ },
+ "Psilopogon haemacephalus": {
+  "roseus": "#e51919",
+  "indicus/delicus": "#19e5e5",
+  "[intermedius Group]": "#8af075",
+  "[haemacephalus Group]": "#7f19e6"
+ },
+ "Psittacula longicauda": {
+  "longicauda/defontainei": "#e51919",
+  "modesta": "#19e5e5",
+  "tytleri": "#7fe519",
+  "nicobarica": "#d006f9"
+ },
+ "Psophia viridis": {
+  "obscura": "#e51919",
+  "interjecta": "#19e5e5",
+  "dextralis": "#7fe519",
+  "viridis": "#d006f9"
+ },
+ "Pternistis afer": {
+  "castaneiventer": "#e51919",
+  "[leucoparaeus Group]": "#19e5e5",
+  "cranchii/harterti": "#7fe519",
+  "afer": "#d006f9"
+ },
+ "Pteruthius aeralatus": {
+  "annamensis": "#e51919",
+  "ripleyi": "#06f980",
+  "validirostris": "#bce519",
+  "ricketti": "#88aefc",
+  "[aeralatus Group]": "#bc19e5"
+ },
+ "Puffinus assimilis": {
+  "tunneyi": "#e51919",
+  "assimilis": "#19e5e5",
+  "kermadecensis": "#57f906",
+  "haurakiensis": "#5417cf"
+ },
+ "Pycnonotus barbatus": {
+  "somaliensis": "#f90657",
+  "[barbatus Group]": "#19e5e5",
+  "dodsoni": "#9ef075",
+  "[tricolor Group]": "#7f19e6"
+ },
+ "Pyriglena maura": {
+  "picea": "#e51919",
+  "[maura Group]": "#19e5e5",
+  "castanoptera": "#7fe519",
+  "pacifica": "#d006f9"
+ },
+ "Pyrocephalus rubinus": {
+  "rubinus": "#e51919",
+  "[mexicanus Group]": "#19e5e5",
+  "saturatus": "#57f906",
+  "[obscurus Group]": "#7f19e5"
+ },
+ "Pyrrhura picta": {
+  "caeruleiceps": "#e51919",
+  "subandina": "#06f980",
+  "eisenmanni": "#bce519",
+  "picta": "#196be5",
+  "emma": "#4e06e0"
+ },
+ "Quiscalus quiscula": {
+  "versicolor": "#e51919",
+  "quiscula": "#24f924",
+  "stonei": "#1919e5",
+  "quiscula/stonei": "#1e8984"
+ },
+ "Rallus crepitans": {
+  "[pallidus Group]": "#e51919",
+  "[caribaeus Group]": "#19e5e5",
+  "crepitans/waynei": "#7fe519",
+  "saturatus/scottii": "#d006f9"
+ },
+ "Rallus obsoletus": {
+  "yumanensis": "#e51919",
+  "beldingi": "#19e5e5",
+  "obsoletus": "#57f906",
+  "levipes": "#5417cf"
+ },
+ "Ramphastos vitellinus": {
+  "citreolaemus": "#e51919",
+  "ariel": "#19e58e",
+  "vitellinus": "#5319e5",
+  "culminatus/pintoi": "#198ee5",
+  "citreolaemus x culminatus": "#7f547f",
+  "culminatus x vitellinus": "#3654e5",
+  "culminatus x ariel": "#19baba"
+ },
+ "Regulus regulus": {
+  "[himalayensis Group]": "#e51919",
+  "[regulus Group]": "#19e58e",
+  "inermis": "#5319e5",
+  "sanctaemariae": "#198ee5",
+  "azoricus": "#e9ad35",
+  "ellenthalerae": "#80f906",
+  "teneriffae": "#bd0580"
+ },
+ "Rhipidura albiscapa": {
+  "[pelzelni Group]": "#e51919",
+  "keasti": "#19e5e5",
+  "albicauda": "#ecba55",
+  "alisteri": "#80f906",
+  "preissi": "#1919e6",
+  "albiscapa": "#bd0580"
+ },
+ "Rhipidura rufiventris": {
+  "obiensis": "#e00606",
+  "bouruensis": "#19e5ad",
+  "assimilis/finitima": "#0606f9",
+  "cinerea": "#fbcb6a",
+  "hoedti": "#75c7f0",
+  "kordensis": "#8005bd",
+  "isura": "#57f906",
+  "tenkatei": "#fb6a6a",
+  "nigromentalis": "#61ae13",
+  "rufiventris/pallidiceps": "#8a75f0",
+  "[setosa Group]": "#bd0561"
+ },
+ "Rhipidura semicollaris": {
+  "[semicollaris Group]": "#e51919",
+  "elegantula": "#19e56b",
+  "reichenowi": "#bce519",
+  "hamadryas": "#759ef0",
+  "squamata/henrici": "#bc19e5"
+ },
+ "Sclerurus obscurior": {
+  "peruvianus": "#e51919",
+  "macconnelli": "#06e073",
+  "bahiae": "#bce519",
+  "andinus": "#88aefc",
+  "obscurior": "#bc19e5"
+ },
+ "Setophaga coronata": {
+  "goldmani": "#7fe519",
+  "nigrifrons": "#19e5e5",
+  "coronata": "#195de6",
+  "auduboni": "#e51919",
+  "coronata x auduboni": "#7f3b80"
+ },
+ "Setophaga petechia": {
+  "aureola": "#e51919",
+  "[petechia Group]": "#06e073",
+  "[erithachorides Group x petechia Group]": "#47c7b8",
+  "[erithachorides Group]": "#88aefc",
+  "[aestiva Group]": "#bc19e5"
+ },
+ "Setophaga pitiayumi": {
+  "cirrha": "#e51919",
+  "[pitiayumi Group]": "#19e58e",
+  "pulchra": "#5319e5",
+  "inornata": "#198ee5",
+  "nigrilora": "#e0bb06",
+  "graysoni": "#9afb6a",
+  "insularis": "#bd0580"
+ },
+ "Sheppardia gunningi": {
+  "sokokensis": "#e51919",
+  "alticola": "#19e5e5",
+  "bensoni": "#7fe519",
+  "gunningi": "#7f19e5"
+ },
+ "Sitta europaea": {
+  "sinensis/formosana": "#e51919",
+  "[roseilia Group]": "#19e5e5",
+  "[europaea Group]": "#7fe519",
+  "[asiatica Group]": "#d006f9"
+ },
+ "Sittasomus griseicapillus": {
+  "[griseus Group]": "#e51919",
+  "aequatorialis": "#19e56b",
+  "[griseicapillus Group]": "#bce519",
+  "reiseri": "#88aefc",
+  "sylviellus/olivaceus": "#bc19e5"
+ },
+ "Somateria mollissima": {
+  "v-nigrum": "#e51919",
+  "sedentaria": "#19e5e5",
+  "faeroeensis": "#ecba55",
+  "dresseri": "#80f906",
+  "mollissima": "#1919e5",
+  "borealis": "#bd059e"
+ },
+ "Spilornis cheela": {
+  "perplexus": "#e51919",
+  "natunensis": "#19e5a1",
+  "abbotti": "#f9d006",
+  "asturinus": "#1919e6",
+  "sipora": "#e07306",
+  "baweanus": "#9afb6a",
+  "davisoni": "#6acbfb",
+  "minimus": "#246bf9",
+  "[cheela Group]": "#cf1791"
+ },
+ "Spindalis zena": {
+  "salvini": "#e51919",
+  "benedicti": "#19e56b",
+  "pretrei": "#bce519",
+  "townsendi": "#88aefc",
+  "zena": "#bc19e5"
+ },
+ "Strepera versicolor": {
+  "arguta": "#e51919",
+  "versicolor/plumbea": "#19e56b",
+  "intermedia": "#bce519",
+  "melanoptera": "#5587ec",
+  "halmaturina": "#a806f9"
+ },
+ "Suthora nipalensis": {
+  "nipalensis/garhwalensis": "#e51919",
+  "ripponi/patriciae": "#19e56b",
+  "beaulieu/kamoli": "#bce519",
+  "humii/crocotia": "#88aefc",
+  "poliotis/feae": "#bc19e5"
+ },
+ "Sylvia abyssinica": {
+  "monachus": "#e51919",
+  "claudei": "#19e5e5",
+  "stierlingi": "#80e619",
+  "abyssinica/stictigula": "#7f19e5"
+ },
+ "Synallaxis unirufa": {
+  "munoztebari": "#e51919",
+  "ochrogaster": "#19e5e5",
+  "meridana": "#57f906",
+  "unirufa": "#7f19e5"
+ },
+ "Systellura longirostris": {
+  "roraimae": "#e51919",
+  "ruficervix": "#19e5e5",
+  "atripunctata": "#e5e519",
+  "bifasciata/patagonica": "#55ec55",
+  "longirostris": "#1919e6",
+  "mochaensis": "#e519e5"
+ },
+ "Thalasseus sandvicensis": {
+  "sandvicensis": "#e51919",
+  "eurygnathus": "#19e619",
+  "acuflavidus": "#1919e5",
+  "acuflavidus x eurygnathus": "#19807f"
+ },
+ "Thalurania colombica": {
+  "venusta/townsendi": "#e51919",
+  "hypochlora": "#19e5e5",
+  "colombica/rostrifera": "#e5e519",
+  "(Violet-crowned Woodnymph)": "#e57f19",
+  "(Green-crowned Woodnymph)": "#5876e2",
+  "[fannyae Group]": "#9706e0"
+ },
+ "Thlypopsis superciliaris": {
+  "chrysophrys": "#e51919",
+  "[superciliaris Group]": "#19e5e5",
+  "urubambae": "#80e619",
+  "leucogastra/insignis": "#bb06e0"
+ },
+ "Todiramphus chloris": {
+  "abyssinicus": "#e51919",
+  "kalbaensis": "#19e56b",
+  "occipitalis": "#bce519",
+  "[humii Group]": "#759ef0",
+  "[chloris Group]": "#bc19e5"
+ },
+ "Todiramphus sacer": {
+  "[juliae Group]": "#e51919",
+  "[solomonis Group]": "#19e56b",
+  "marinus": "#bce519",
+  "[sacer Group]": "#4783fa",
+  "[vitiensis Group]": "#7306e0"
+ },
+ "Todiramphus sanctus": {
+  "vagans": "#e51919",
+  "sanctus": "#19e5e5",
+  "canacorum": "#7fe519",
+  "macmillani": "#d006f9"
+ },
+ "Todiramphus tristrami": {
+  "stresemanni": "#e51919",
+  "tristrami": "#19e56b",
+  "alberti": "#bce519",
+  "[nusae Group]": "#4783fa",
+  "matthiae": "#7306e0"
+ },
+ "Tolmomyias assimilis": {
+  "examinatus": "#e51919",
+  "paraensis": "#19e5e5",
+  "sucunduri": "#e5e519",
+  "[assimilis Group]": "#55ec55",
+  "neglectus": "#1919e6",
+  "obscuriceps": "#bd0580"
+ },
+ "Tolmomyias sulphurescens": {
+  "inornatus": "#e00606",
+  "grisescens": "#19e5bc",
+  "mixtus": "#6105bd",
+  "flavoolivaceus": "#e07306",
+  "insignis": "#6afb9a",
+  "cherriei/duidae": "#0657f9",
+  "cinereiceps": "#bd059e",
+  "aequatorialis": "#ec556e",
+  "peruvianus": "#f9d006",
+  "berlepschi": "#a1fa47",
+  "pallescens": "#06e04e",
+  "sulphurescens": "#75c7f0",
+  "exortivus": "#0606f9",
+  "asemus": "#8888fc",
+  "confusus": "#bd0561"
+ },
+ "Troglodytes musculus": {
+  "carabayae": "#e51919",
+  "[intermedius Group]": "#19e5e5",
+  "[musculus Group]": "#7fe519",
+  "[audax Group]": "#d006f9"
+ },
+ "Troglodytes troglodytes": {
+  "islandicus": "#e00606",
+  "borealis": "#19e5e5",
+  "fridariensis": "#9afb6a",
+  "zetlandicus": "#7f19e5",
+  "[troglodytes Group]": "#e0bb06",
+  "hirtensis": "#13ae61",
+  "indigenus": "#6a9afb",
+  "hebridensis": "#bd0580"
+ },
+ "Tunchiornis ochraceiceps": {
+  "luteifrons": "#e51919",
+  "rubrifrons/lutescens": "#19e5e5",
+  "[ochraceiceps Group]": "#7fe519",
+  "ferrugineifrons/viridior": "#7f19e6"
+ },
+ "Turdus javanicus": {
+  "loeseri": "#e51919",
+  "indrapurae": "#19e5e5",
+  "whiteheadi/stresemanni": "#e5e519",
+  "seebohmi": "#55ec55",
+  "fumidus/biesenbachi": "#1919e5",
+  "javanicus": "#bd059e"
+ },
+ "Turdus nigrorum": {
+  "nigrorum": "#e51919",
+  "malindangensis": "#19e5e5",
+  "katanglad": "#7fe519",
+  "kelleri": "#7f19e5"
+ },
+ "Turdus papuensis": {
+  "versteegi": "#e51919",
+  "keysseri": "#19e56b",
+  "canescens": "#bce519",
+  "erebus": "#88aefc",
+  "papuensis": "#bc19e5"
+ },
+ "Turdus vanikorensis": {
+  "rennellianus": "#e51919",
+  "mareensis": "#06e073",
+  "[vanikorensis Group]": "#bce519",
+  "placens": "#196be5",
+  "efatensis": "#bc19e5"
+ },
+ "Tyrannus savana": {
+  "sanctaemartae": "#e51919",
+  "circumdatus": "#19e5e5",
+  "monachus": "#87ec55",
+  "savana": "#7f06f9"
+ },
+ "Tyto alba": {
+  "schmitzi": "#e51919",
+  "gracilirostris": "#19e5e5",
+  "detorta": "#e5e519",
+  "thomensis": "#55ec55",
+  "poensis": "#1919e5",
+  "[alba Group]": "#bd059e"
+ },
+ "Tyto furcata": {
+  "bargei": "#e51919",
+  "nigrescens/insularis": "#19e56b",
+  "punctatissima": "#bce519",
+  "[tuidara Group]": "#6a9afb",
+  "furcata": "#a219e6"
+ },
+ "Vireo pallens": {
+  "approximans": "#e51919",
+  "[pallens Group]": "#19e5e5",
+  "paluster": "#75f075",
+  "[semiflavus Group]": "#7f19e6"
+ },
+ "Willisornis poecilinotus": {
+  "lepidonota/duidae": "#e51919",
+  "poecilinotus": "#19e5e5",
+  "gutturalis": "#80f906",
+  "griseiventris": "#7f19e5"
+ },
+ "Xiphocolaptes promeropirhynchus": {
+  "[emigrans Group]": "#e51919",
+  "carajaensis": "#19e5e5",
+  "[orenocensis Group]": "#8af075",
+  "[promeropirhynchus Group]": "#7f19e6"
+ },
+ "Zonotrichia leucophrys": {
+  "leucophrys": "#e51919",
+  "nuttalli": "#24f98f",
+  "pugetensis": "#f9d006",
+  "oriantha": "#0606f9",
+  "gambelii": "#ba55ec",
+  "leucophrys/oriantha": "#761089",
+  "nuttalli/pugetensis": "#8ee44a"
+ }
+}

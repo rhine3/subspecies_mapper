@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms and Intergrades Explorer</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; font: 14px/1.4 Arial, sans-serif; color: #222; }
+#list { width: 235px; border-right: 1px solid #ccc; display: flex; flex-direction: column; flex: none; }
+#list header { padding: 10px; border-bottom: 1px solid #ddd; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+select, input[type=search], textarea { width: 100%; font: inherit; padding: 5px; border: 1px solid #aaa; border-radius: 4px; }
+#search { margin-top: 6px; }
+#species { overflow-y: auto; flex: 1; }
+#species button { display: flex; justify-content: space-between; gap: 6px; width: 100%; text-align: left; border: 0; background: none; padding: 6px 10px; font: inherit; cursor: pointer; }
+#species button:hover { background: #f0f4fa; }
+#species button[aria-current=true] { background: #dbe8fd; font-weight: bold; }
+#count { color: #555; font-size: 12px; margin-top: 6px; }
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#bar { padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; border-bottom: 1px solid #ccc; }
+#bar h2 { font-size: 17px; margin: 0; }
+#bar i { color: #555; }
+.set { display: inline-flex; }
+.set button { font: inherit; padding: 4px 9px; border: 1px solid #aaa; background: #fff; cursor: pointer; margin-left: -1px; }
+.set button[aria-pressed=true] { background: #2563c9; color: #fff; }
+#body { flex: 1; min-height: 0; display: flex; }
+iframe { flex: 1; min-width: 0; border: 0; }
+#side { width: 330px; flex: none; overflow-y: auto; border-left: 1px solid #ccc; padding: 10px 12px; }
+#side h3 { font-size: 14px; margin: 14px 0 4px; }
+#side h3:first-child { margin-top: 0; }
+.row { display: flex; align-items: baseline; gap: 6px; padding: 2px 3px; }
+.row b { width: 18px; height: 10px; flex: none; }
+.row span { flex: 1; overflow-wrap: anywhere; }
+.row small { color: #555; white-space: nowrap; }
+.none { opacity: .45; }
+#update { background: #fff4d6; border: 1px solid #e3c878; border-radius: 4px; padding: 6px 8px; margin: 0 0 10px; }
+#update:empty { display: none; }
+.why { font-size: 12.5px; color: #444; margin: 0 0 4px; }
+.verdict label { display: block; padding: 2px 0; cursor: pointer; }
+textarea { min-height: 70px; resize: vertical; margin-top: 4px; }
+#saved { font-size: 12px; color: #555; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<nav id="list">
+  <header>
+    <h1>Forms and intergrades</h1>
+    <select id="filter" aria-label="Kind of case"></select>
+    <input id="search" type="search" placeholder="Find a species" aria-label="Find a species">
+    <div id="count"></div>
+  </header>
+  <div id="species"></div>
+</nav>
+<main>
+  <div id="bar">
+    <h2 id="common"></h2><i id="scientific"></i>
+    <span class="set" id="view"><button data-v="maps">New map</button><button data-v="live">Live site’s map</button></span>
+    <span class="set" id="res"><button data-v="2">Low</button><button data-v="3">Mid</button><button data-v="4">High</button></span>
+  </div>
+  <div id="body">
+    <iframe id="map" title="Map"></iframe>
+    <aside id="side">
+      <div id="update"></div>
+      <h3>Does the new map work?</h3>
+      <div class="verdict" id="verdict">
+        <label><input type="radio" name="v" value="works"> Works</label>
+        <label><input type="radio" name="v" value="change"> Needs a change</label>
+        <label><input type="radio" name="v" value=""> Not decided</label>
+      </div>
+      <textarea id="note" placeholder="Notes on this species" aria-label="Notes on this species"></textarea>
+      <h3>General rules</h3>
+      <textarea id="general" placeholder="Rules that apply to every species" aria-label="General rules"></textarea>
+      <div id="saved" role="status"></div>
+      <div id="reports"></div>
+    </aside>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// [type, name in the menu, what it means]
+const TYPES = [
+  ['group', 'Named groups', 'One name that covers several whole subspecies, so they are nested under it.'],
+  ['part', 'Forms that split a group', 'Includes only part of a group on the map, so it is listed separately.'],
+  ['same', 'Forms that are one subspecies', 'eBird calls these forms, but each has a single scientific name, so they are listed with the subspecies.'],
+  ['either', 'One or the other', 'Slash names: the bird was one of these, but the observer couldn’t tell which.'],
+  ['call type', 'Call types', 'Told apart by voice.'],
+  ['look', 'Named only in English', 'Color forms and other kinds with no scientific name. eBird’s names don’t say how they relate to the subspecies.'],
+  ['undescribed', 'Undescribed forms', 'Kinds or populations without a formal subspecies name.'],
+  ['domestic', 'Wild and feral', 'Not subspecies, but every bird is one or the other.'],
+  ['intergrade', 'Intergrades', 'Mixes of two others.'],
+];
+const MEANING = Object.fromEntries(TYPES.map(t => [t[0], t[2]]));
+let all = [], notes = {}, updates = {}, now = null, view = 'maps', res = '3', saveTimer;
+
+const make = (tag, props = {}, ...children) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...children);
+  return e;
+};
+
+function drawList() {
+  const kind = $('filter').value, query = $('search').value.toLowerCase();
+  const shown = all.filter(s => {
+    const n = notes[s.stem] || {};
+    const fits = kind === 'all' || (kind === 'todo' ? !n.verdict : kind === 'change' ? n.verdict === 'change'
+      : kind === 'updated' ? updates[s.stem] : s.types.includes(kind));
+    return fits && `${s.common} ${s.species}`.toLowerCase().includes(query);
+  });
+  $('species').replaceChildren(...shown.map(s => {
+    const n = notes[s.stem] || {};
+    const b = make('button', {onclick: () => choose(s)}, make('span', {textContent: s.common}),
+      make('span', {textContent: n.verdict === 'works' ? '✓' : n.verdict === 'change' ? '✎' : n.note ? '…' : ''}));
+    b.setAttribute('aria-current', s === now);
+    return b;
+  }));
+  const done = all.filter(s => (notes[s.stem] || {}).verdict).length;
+  $('count').textContent = `${shown.length} species shown. ${done} of ${all.length} decided.`;
+}
+
+function choose(s) {
+  now = s;
+  location.hash = s.stem;
+  $('common').textContent = s.common;
+  $('scientific').textContent = s.species;
+  $('update').textContent = updates[s.stem] ? `Since your review: ${updates[s.stem]}` : '';
+  const n = notes[s.stem] || {};
+  $('note').value = n.note || '';
+  document.querySelectorAll('[name=v]').forEach(r => { r.checked = r.value === (n.verdict || ''); });
+  $('reports').replaceChildren(...s.sections.flatMap(([title, rows]) => [
+    make('h3', {textContent: `${title}: reports`}),
+    ...[...new Set(rows.map(r => r.type))].filter(t => MEANING[t]).map(t => make('p', {className: 'why', textContent: MEANING[t]})),
+    ...rows.map(r => {
+      const count = r.counts ? r.counts[0] + r.counts[1] : null, swatch = make('b');
+      swatch.style.background = r.color;
+      const row = make('div', {className: 'row' + (count === 0 ? ' none' : ''),
+        title: r.counts ? `eBird ${r.counts[0].toLocaleString()}, GBIF ${r.counts[1].toLocaleString()}, in ${r.counts[2]} Low hexagons` : ''},
+        swatch, make('span', {textContent: r.label}), make('small', {textContent: count === null ? '' : count.toLocaleString()}));
+      row.style.marginLeft = `${16 * r.depth}px`;
+      return row;
+    })]));
+  drawList(); showMap();
+}
+function showMap() {
+  $('map').src = `${view}/${now.stem}_${res}.html`;
+  for (const [id, value] of [['view', view], ['res', res]]) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === value));
+  }
+}
+
+function save() {
+  const verdict = document.querySelector('[name=v]:checked').value, note = $('note').value;
+  if (verdict || note) notes[now.stem] = {verdict, note}; else delete notes[now.stem];
+  notes._general = $('general').value;
+  $('saved').textContent = 'Saving…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const r = await fetch('notes.json', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(notes)});
+      $('saved').textContent = r.ok ? 'Saved' : 'Not saved. Try again.';
+    } catch { $('saved').textContent = 'Not saved: the explorer has stopped running.'; }
+  }, 400);
+  drawList();
+}
+
+(async () => {
+  [all, notes, updates] = await Promise.all(['data.json', 'notes.json', 'updates.json'].map(u => fetch(u).then(r => r.json())));
+  $('general').value = notes._general || '';
+  $('filter').add(new Option(`All species (${all.length})`, 'all'));
+  TYPES.forEach(t => $('filter').add(new Option(`${t[1]} (${all.filter(s => s.types.includes(t[0])).length})`, t[0])));
+  $('filter').add(new Option(`Updated since your review (${Object.keys(updates).length})`, 'updated'));
+  $('filter').add(new Option('Not decided yet', 'todo'));
+  $('filter').add(new Option('Needs a change', 'change'));
+  $('filter').onchange = $('search').oninput = drawList;
+  $('view').onclick = e => { if (e.target.dataset.v) { view = e.target.dataset.v; showMap(); } };
+  $('res').onclick = e => { if (e.target.dataset.v) { res = e.target.dataset.v; showMap(); } };
+  $('note').oninput = $('general').oninput = $('verdict').onchange = save;
+  choose(all.find(s => s.stem === location.hash.slice(1)) || all.find(s => s.stem === 'Acanthis-flammea') || all[0]);
+})();
+</script>
+</body>
+</html>
