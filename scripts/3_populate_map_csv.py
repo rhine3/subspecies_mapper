@@ -4,7 +4,11 @@ from pathlib import Path
 
 # Set MAPS_DIR and GBIF_CELLS to the same folders used for 2_make_maps.py
 maps_dir = Path(os.environ.get("MAPS_DIR", "../docs/maps"))
-gbif_cells = os.environ.get("GBIF_CELLS")
+gbif_cells = os.environ.get("GBIF_CELLS", "../gbif_data/cells")
+if gbif_cells == "none":
+    gbif_cells = None
+elif not any(Path(gbif_cells).glob("*_type-*.csv")):
+    raise SystemExit(f"No GBIF counts in '{gbif_cells}'. Set GBIF_CELLS to their folder, or to 'none' if the maps don't use them.")
 
 # Load eBird taxonomy
 taxonomy = pd.read_csv("../resources/eBird_taxonomy_v2024.csv")

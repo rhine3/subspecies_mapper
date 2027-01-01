@@ -28,8 +28,8 @@ from colormath.color_conversions import convert_color
 from colormath import color_diff_matrix
 #from colormath.color_diff import delta_e_cie2000 # deprecated and doesn't work anymore, reimplemented below
 
-remake_maps = True
-include_flagged_confirmed = True
+remake_maps = True # If False, skip species that already have a map at every resolution
+include_flagged_confirmed = True # If False, leave out reports that eBird flagged and then approved
 resolutions = [3,2,4]
 
 # Basemap: OpenStreetMap needs no API key (CARTO's basemaps now do).
@@ -43,9 +43,13 @@ BASEMAP_STYLE = ("<style>body .leaflet-container {background: #fff;} "
 # Clickable legend. Every map loads this one file, so it must sit in the same folder.
 LEGEND_SCRIPT = '<script src="legend_filter.js" defer></script>'
 
-# To add GBIF records, set GBIF_CELLS to a folder made by gbif/count_cells.py.
+# GBIF_CELLS is the folder made by gbif/count_downloads.py, or "none" to map eBird records alone.
 # MAPS_DIR and ONLY_SPECIES ("Junco hyemalis|Colaptes rivolii") are for trial runs.
-gbif_cells = os.environ.get("GBIF_CELLS")
+gbif_cells = os.environ.get("GBIF_CELLS", "../gbif_data/cells")
+if gbif_cells == "none":
+    gbif_cells = None
+elif not any(Path(gbif_cells).glob("*_type-*.csv")):
+    sys.exit(f"No GBIF counts in '{gbif_cells}'. Set GBIF_CELLS to their folder, or to 'none' to map eBird records alone.")
 maps_dir = Path(os.environ.get("MAPS_DIR", "../docs/maps"))
 only_species = [s for s in os.environ.get("ONLY_SPECIES", "").split("|") if s]
 if gbif_cells:
@@ -71,11 +75,15 @@ with open(resources_dir.joinpath("infraspecies_ebird.json")) as f:
 if gbif_cells:
     spp_dict = EBIRD # the same, plus Feral Pigeon
     
-# Make 70 jobs, each of which does maps for 20 spp.
-job_num = int(os.environ.get('SLURM_ARRAY_TASK_ID', 0))
+# On a cluster, make 70 jobs (numbered 0-69), each of which does maps for 20 spp.
+# Without a job number, do maps for every species.
+job_num = os.environ.get('SLURM_ARRAY_TASK_ID')
 species_per_job = 20
-start_idx = job_num*species_per_job
-end_idx = (job_num+1)*species_per_job
+if job_num is None:
+    start_idx, end_idx = 0, None
+else:
+    start_idx = int(job_num)*species_per_job
+    end_idx = start_idx + species_per_job
     
 # Extract which species scientific names have infraspecies associated with them
 spp_with_infras = [sp for sp, info in spp_dict.items() if len(info["infraspecies"].keys()) > 0]
@@ -957,7 +965,6 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
     string_so_far = map.get_root().render()
     return string_so_far, map
     
-remake_maps=True
 for idx, species in ProgIter(enumerate(only_species or spp_with_infras[start_idx:end_idx])):
 # species below are all good examples
 #for idx, species in ProgIter(enumerate(spp_with_infras)):
@@ -978,37 +985,25 @@ for idx, species in ProgIter(enumerate(only_species or spp_with_infras[start_idx
     print("\nMapping", species)
     common_name = taxonomy[taxonomy['SCI_NAME'] == species].PRIMARY_COM_NAME.values[0]
     print(common_name)
+    # Skip this species if needed. If any of its maps is missing, remake them all so their colors match
+    if not remake_maps and all(maps_dir.joinpath(f"{species.replace(' ', '-')}_{r}.html").exists() for r in resolutions):
+        print("Maps already exist for", species)
+        continue
     for resolution in resolutions:
-        # Skip this species & resolution if needed
-        map_filename = maps_dir.joinpath(f"{species.replace(' ', '-')}_{resolution}.html")
-        if Path(map_filename).exists() and not remake_maps:
-            print("Map already exists for", species, "at resolution", resolution)
-            continue
-        
         gbif = Overlay(gbif_cells, species, resolution) if gbif_cells else None
 
-        # Load datasets as needed
-        if include_flagged_confirmed:
-            # Aggregate both flagged and unflagged data
-            df1 = import_sp_cell_df(sp_cell_df_dir.joinpath(f"{species.replace(' ', '-')}_status-unflagged_resolution{resolution}.csv"))
-            df2 = import_sp_cell_df(sp_cell_df_dir.joinpath(f"{species.replace(' ', '-')}_status-flagged-approved_resolution{resolution}.csv"))
-            if df1 is None:
-                if df2 is None and gbif and gbif.counts is not None:
-                    sp_cell_df = None
-                elif df2 is None:
-                    print("No data for", species, "at resolution", resolution)
-                    continue
-                else:
-                    sp_cell_df = df2
-            else:
-                if df2 is None:
-                    sp_cell_df = df1
-                else:
-                    sp_cell_df = aggregate_by_cell([df1, df2])    
+        # Load unflagged data, and flagged data if needed
+        statuses = ["unflagged", "flagged-approved"] if include_flagged_confirmed else ["unflagged"]
+        dfs = [import_sp_cell_df(sp_cell_df_dir.joinpath(f"{species.replace(' ', '-')}_status-{status}_resolution{resolution}.csv"))
+               for status in statuses]
+        dfs = [df for df in dfs if df is not None]
+        if dfs:
+            sp_cell_df = aggregate_by_cell(dfs)
+        elif gbif and gbif.counts is not None:
+            sp_cell_df = None # GBIF records only
         else:
-            # Use only unflagged data
-            dataname = sp_cell_dfs_dir.joinpath(f"{species.replace(' ', '-')}_status-unflagged_resolution{resolution}.csv")
-            sp_cell_df = import_sp_cell_df(dataname)
+            print("No data for", species, "at resolution", resolution)
+            continue
         
         if gbif:
             sp_cell_df = gbif.add_to(sp_cell_df)

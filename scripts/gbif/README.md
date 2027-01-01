@@ -37,7 +37,14 @@ This writes `review/broad_names.csv`. Add confirmed ones to `BROAD_NAMES` in `na
 
 ## 4. Draw the maps
 
-    cd .. && GBIF_CELLS=../gbif_data/cells python 2_make_maps.py
+    cd .. && python 2_make_maps.py
+
+This draws every species into `docs/maps`, using the counts in `gbif_data/cells`. Settings for other uses:
+
+- `MAPS_DIR`: the folder for the maps.
+- `ONLY_SPECIES`: the species to draw, such as `"Junco hyemalis|Colaptes rivolii"`.
+- `SLURM_ARRAY_TASK_ID`: on a cluster, a job number from 0 to 69. Each job draws 20 species.
+- `GBIF_CELLS`: the folder of GBIF counts, or `none` to draw eBird records alone.
 
 ## When the eBird data or taxonomy changes
 
@@ -70,7 +77,7 @@ When new data or species arrive, save the inputs, then choose colors for species
 
     cd scripts
     mkdir -p /tmp/inputs
-    GBIF_CELLS=../gbif_data/cells MAPS_DIR=../gbif_data/maps PALETTE_INPUTS=/tmp/inputs ONLY_SPECIES="..." python 2_make_maps.py
+    MAPS_DIR=../gbif_data/maps PALETTE_INPUTS=/tmp/inputs ONLY_SPECIES="..." python 2_make_maps.py
     python gbif/palette.py /tmp/inputs
 
 To choose again for a species already in the file, name it: `python gbif/palette.py /tmp/inputs "Junco hyemalis"`.

@@ -302,12 +302,12 @@ These maps use locations that are already public on GBIF.
 |---|---|
 | Count eBird reports | `0_make_batches_onerun.py`, then `1_aggregate_batches.py` |
 | Request, count and check GBIF records | [`scripts/gbif/README.md`](scripts/gbif/README.md) |
-| Draw the maps | from `scripts`: `GBIF_CELLS=../gbif_data/cells MAPS_DIR=<folder> python 2_make_maps.py` |
+| Draw the maps | from `scripts`: `MAPS_DIR=<folder> python 2_make_maps.py` |
 | Choose colors | `scripts/gbif/palette.py`, for new species with four or more colors |
-| List the maps for the site | `3_populate_map_csv.py`, with the same `GBIF_CELLS` and `MAPS_DIR` |
+| List the maps for the site | `3_populate_map_csv.py`, with the same `MAPS_DIR` (and `GBIF_CELLS`, if set) |
 
-Without `GBIF_CELLS`, `2_make_maps.py` draws maps from eBird alone, and most of the rules in sections 8 to 10 don't apply. `4_update_maps.py` was used once, to change the background of maps that were already drawn.
+Both scripts read the GBIF counts from `gbif_data/cells`, and stop if there are none. To use another folder, set `GBIF_CELLS`. With `GBIF_CELLS=none`, `2_make_maps.py` draws maps from eBird alone, and most of the rules in sections 8 to 10 don't apply. `4_update_maps.py` was used once, to change the background of maps that were already drawn.
 
-`2_make_maps.py` draws 20 species per run, chosen by `SLURM_ARRAY_TASK_ID`, unless `ONLY_SPECIES` lists some.
+`2_make_maps.py` draws every species, unless `ONLY_SPECIES` lists some. On a cluster, `SLURM_ARRAY_TASK_ID` (0 to 69) splits the work into jobs of 20 species.
 
 The GBIF downloads and counts are too large to keep in this repository. The downloads can be fetched again from the DOIs in [section 1](#1-sources).
