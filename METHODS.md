@@ -186,7 +186,7 @@ Rows are ordered by how many hexagons they cover, except that call types are in 
 
 All three sizes of a map use the same colors, chosen from the Mid map.
 
-**One to three colors.** Hues are spread evenly around the color wheel, with the most different ones given to the subspecies that overlap most. Maps with two use red and blue, because the earlier red and cyan mixed to gray.
+**One to three colors.** Hues are spread evenly around the color wheel, and given out starting with the subspecies that overlaps least. With three, that makes the two that overlap most green and blue, which are easier to tell apart than red and green, especially for colorblind viewers. Evening Grosbeak goes in the opposite order, because that is clearer for its call types (`MOST_OVERLAP_FIRST`). Maps with two use red and blue, because the earlier red and cyan mixed to gray.
 
 **Forms and intergrades** get the average color of the subspecies they are made of. The starting colors are adjusted if that average would be gray or brown, or too close to another row.
 

@@ -27,6 +27,8 @@ from colormath import color_diff_matrix
 remake_maps = True # If False, skip species that already have a map at every resolution
 include_flagged_confirmed = True # If False, leave out reports that eBird flagged and then approved
 resolutions = [3,2,4]
+# Species that get their colors in order of most overlap, not least. See generate_priority_hues
+MOST_OVERLAP_FIRST = ["Coccothraustes vespertinus"]
 
 # Basemap: OpenStreetMap needs no API key (CARTO's basemaps now do).
 # The CSS fades only the background tiles, not the hexagons drawn over them.
@@ -317,29 +319,34 @@ def style_function(feature, subspp_colors, member_colors={}, broad={}):
         'fillOpacity': 0.6,  # Cell fill transparency
     }
 
-def calculate_overlap_intensity(overlap_matrix):
+def calculate_separateness(overlap_matrix):
     """
-    Calculate the overlap intensity for each subspecies.
-    Overlap intensity is defined as the proportion of cells that overlap with others.
+    Calculate how separate each subspecies' distribution is from the others.
+    Close to 1 for a subspecies that overlaps a lot; higher the less it overlaps.
 
     Parameters:
     - overlap_matrix: A square matrix where overlap_matrix[i][j] represents the overlap between subspecies[i] and subspecies[j].
 
     Returns:
-    - A list of overlap intensities for each subspecies.
+    - A list of separateness values for each subspecies.
     """
     total_overlap = np.sum(overlap_matrix, axis=1)  # Total overlap for each subspecies
-    max_overlap = np.sum(overlap_matrix, axis=1) - np.diagonal(overlap_matrix)  # Exclude self-overlap
-    return total_overlap / max_overlap
+    overlap_with_others = total_overlap - np.diagonal(overlap_matrix)  # Exclude self-overlap
+    return total_overlap / overlap_with_others
 
 
-def generate_priority_hues(subspecies, overlap_matrix):
+def generate_priority_hues(subspecies, overlap_matrix, most_overlap_first=False):
     """
-    Assign perceptually distinct hues to subspecies, prioritizing those with higher overlap intensity.
+    Assign perceptually distinct hues to subspecies, starting with those that overlap least.
+
+    With three subspecies, the one that overlaps least gets red, so the two that overlap most are green
+    and blue. The opposite order makes them red and green, which colorblind people can't tell apart as
+    well and which mix to brown.
 
     Parameters:
     - subspecies: List of subspecies names.
     - overlap_matrix: A square matrix where overlap_matrix[i][j] represents the overlap between subspecies[i] and subspecies[j].
+    - most_overlap_first: Use the opposite order, for species where that is clearer.
 
     Returns:
     - A dictionary mapping each subspecies to a distinct hue (in degrees, 0-360).
@@ -351,17 +358,17 @@ def generate_priority_hues(subspecies, overlap_matrix):
     if n_subspecies == 2: # red and blue mix to purple; red and its opposite, cyan, mix to gray
         hues = np.array([0, 220])
 
-    # Step 2: Calculate overlap intensity
-    overlap_intensity = calculate_overlap_intensity(overlap_matrix)
+    # Step 2: Calculate how separate each subspecies is
+    separateness = calculate_separateness(overlap_matrix)
 
-    # Step 3: Sort subspecies by overlap intensity
-    subspecies_sorted = sorted(zip(subspecies, overlap_intensity), key=lambda x: x[1], reverse=True)
+    # Step 3: Sort subspecies from least overlap to most
+    subspecies_sorted = sorted(zip(subspecies, separateness), key=lambda x: x[1], reverse=not most_overlap_first)
     
     # For dark-eyed junco, overrule the ordering for fun
     if [name for name, _ in subspecies_sorted[:2]] == ['aikeni', 'dorsalis']:
         subspecies_sorted[:2] = subspecies_sorted[1::-1]
     
-    # Step 4: Assign hues sequentially to prioritize highly overlapping subspecies
+    # Step 4: Assign hues in that order
     assigned_hues = {}
     used_hues = set()
     for subsp, _ in subspecies_sorted:
@@ -543,7 +550,7 @@ def get_color_mapping(sp_cell_df, gbif=None):
     top_level_infras = [i for i in top_level_infras if not any(i in f for f in broad.values())]
     sp_cell_df.columns = sp_cell_df.columns.str.replace(species + ' ', "")
     overlap_matrix, top_level_infras = create_distribution_adjacency_matrix(sp_cell_df, top_level_infras)
-    ssp_hues = generate_priority_hues(top_level_infras, overlap_matrix)
+    ssp_hues = generate_priority_hues(top_level_infras, overlap_matrix, most_overlap_first=species in MOST_OVERLAP_FIRST)
 
     # Get colors for the lower-level infraspecies by averaging their "parent" infraspecies
     for intergrade, parents in inter_to_p.items():
