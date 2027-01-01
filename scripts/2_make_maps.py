@@ -7,7 +7,6 @@ import pickle
 import shutil
 import sys
 
-#import _json
 import json
 import re
 pd.options.mode.copy_on_write = True
@@ -17,11 +16,8 @@ import h3
 import folium
 
 from geojson import Feature, FeatureCollection
-from shapely.geometry import Polygon, LineString, mapping
-from shapely.ops import split
 
 from sklearn.metrics.pairwise import cosine_similarity
-import networkx as nx
 import colorsys
 from colormath.color_objects import sRGBColor, LabColor
 from colormath.color_conversions import convert_color
@@ -88,8 +84,6 @@ else:
 # Extract which species scientific names have infraspecies associated with them
 spp_with_infras = [sp for sp, info in spp_dict.items() if len(info["infraspecies"].keys()) > 0]
           
-intergrade_parents = pd.read_csv(resources_dir.joinpath("ebird_2024_intergrade_parents.csv"))
-
 def import_sp_cell_df(dataname):
     if not Path(dataname).exists():
          return None
@@ -106,13 +100,12 @@ def aggregate_by_cell(dataframes):
     return reduce(lambda a, b: a.add(b, fill_value=0), dataframes)
 
 
-def get_infraspecies_relationships(sp, spp_dict=spp_dict, intergrade_parents=intergrade_parents):
+def get_infraspecies_relationships(sp, spp_dict=spp_dict):
     """Get a dictionary mapping infraspecies/forms to their "parents"
     
     Args:
         sp: scientific name of species
         spp_dict: dictionary of children of every species
-        intergrade_parents: eBird-maintained CSV of intergrade parents
     """
     data = spp_dict[sp]['infraspecies']
     
@@ -140,14 +133,8 @@ def get_infraspecies_relationships(sp, spp_dict=spp_dict, intergrade_parents=int
     # Find parents of the intergrades, if any are in the eBird taxonomy
     # Also determine which intergrades, if any, have no parents
     for intergrade in intergrades:
-        # Come back to using the eBird CSV later
-        # For Redpoll, problem is that one of the listed parents, "flammea Group", isn't in the main eBird Taxonomy, though "flammea" is
-        # This could be a problem with other spp as well, so let's skip it for now
-#         intergrade_searching = f"{sp} .{intergrade}"
-#         parents = intergrade_parents[intergrade_parents.sci_name == intergrade_searching].parent_sci_name.values.tolist()
-#         if len(parents) > 0:
-#              intergrade_to_parents[intergrade] = parents
-        
+        # Get the parents from the name. eBird's CSV of intergrade parents lists some that aren't in the
+        # main eBird taxonomy, such as "flammea Group" for Redpoll, where the taxonomy has "flammea"
         parents = [i.strip() for i in intergrade.split('x')]
         # Check if all are true
         if all([p in issfs+forms for p in parents]):
@@ -193,11 +180,6 @@ def combine_rgb_colors(rgb_colors, fracs):
             for channel in range(3)
         )
     return rgb_to_hex(combined_rgb)
-
-def name_to_base_hue(name):
-    """Generate a base hue from a name."""
-    base_hue = hash(name) % 360
-    return base_hue
 
 def average_hues(hues):
     """Average a list of hues on the circular scale."""
@@ -372,25 +354,17 @@ def generate_priority_hues(subspecies, overlap_matrix):
     # Step 2: Calculate overlap intensity
     overlap_intensity = calculate_overlap_intensity(overlap_matrix)
 
-    # Step 3: Assign hues based on overlap intensity and relationships
-    G = nx.Graph()
-    for i, sp1 in enumerate(subspecies):
-        for j, sp2 in enumerate(subspecies):
-            if overlap_matrix[i][j] > 0.1:  # Add edge if overlap is above threshold
-                G.add_edge(sp1, sp2, weight=overlap_matrix[i][j])
-
-    # Sort subspecies by overlap intensity
+    # Step 3: Sort subspecies by overlap intensity
     subspecies_sorted = sorted(zip(subspecies, overlap_intensity), key=lambda x: x[1], reverse=True)
     
     # For dark-eyed junco, overrule the ordering for fun
     if [name for name, _ in subspecies_sorted[:2]] == ['aikeni', 'dorsalis']:
         subspecies_sorted[:2] = subspecies_sorted[1::-1]
     
-    # Assign hues sequentially to prioritize highly overlapping subspecies
+    # Step 4: Assign hues sequentially to prioritize highly overlapping subspecies
     assigned_hues = {}
     used_hues = set()
     for subsp, _ in subspecies_sorted:
-        #if subsp = 
         # Find the most distinct unused hue
         best_hue = None
         max_dist = -1
@@ -426,8 +400,6 @@ def get_bounds(geojson_result):
     Returns:
     - Bounds as [[southwest_lat, southwest_lon], [northeast_lat, northeast_lon]].
     """
-    import json
-    #geojson_data = json.loads(geojson_result)
     geojson_data = geojson_result
     all_coords = []
 
@@ -443,27 +415,6 @@ def get_bounds(geojson_result):
     # Extract longitudes (x) and latitudes (y) correctly
     lons, lats = zip(*all_coords)
     return [[min(lats), min(lons)], [max(lats), max(lons)]]
-
-
-def split_polygon_at_line(polygon, line):
-    """
-    Splits a GeoJSON polygon at a given GeoJSON line.
-    
-    Parameters:
-        polygon (dict): shapely representation of the polygon.
-        line (dict): shapely representation of the line.
-    
-    Returns:
-        list: A list of GeoJSON polygons after splitting.
-    """
-    
-    # Perform the split
-    split_result = split(polygon, line)
-    
-    # Convert Shapely polygons back to GeoJSON
-    split_geojsons = [mapping(geom) for geom in split_result.geoms]
-    
-    return split_geojsons
 
 
 def split_at_dateline(geojson):
@@ -483,16 +434,9 @@ def split_at_dateline(geojson):
         geom = feature['geometry']
         coords = geom['coordinates']
 
-#         if geom['type'] == 'Polygon':
         assert geom['type'] == 'Polygon'
-            # Check if the polygon is near the dateline
+        # Check if the polygon is near the dateline
         if any(abs(lon) > 165 for ring in coords for lon, _ in ring):
-#       # Adjust longitudes for all rings in the polygon
-#             new_coords = [
-#                 [(lon + 360 if (lon < 0 and lat < 0) else lon, lat) for lon, lat in ring]
-#                 for ring in coords
-#             ]
-
             new_coords = []
             for ring in coords:
                 for lon, lat in ring:
@@ -507,22 +451,6 @@ def split_at_dateline(geojson):
             if max(lons) - min(lons) > 180:
                 new_coords = [(lon + 360 if lon < 0 else lon, lat) for lon, lat in new_coords]
             geom['coordinates'] = [new_coords]
-
-#         elif geom['type'] == 'MultiPolygon':
-#             # Check each polygon in the MultiPolygon
-#             new_coords = []
-#             for polygon in coords:
-#                 if any(abs(lon) > 170 for ring in polygon for lon, _ in ring):
-#                     # Adjust longitudes for all rings in the polygon
-#                     adjusted_polygon = [
-#                         [(lon + 360 if (lon < 0 and lat < 0) else lon, lat) for lon, lat in ring]
-#                         for ring in polygon
-#                     ]
-#                     new_coords.append(adjusted_polygon)
-#                 else:
-#                     # Keep polygon unchanged
-#                     new_coords.append(polygon)
-#             geom['coordinates'] = new_coords
 
         # Add the updated feature to the new collection
         adjusted_features.append({
@@ -595,7 +523,6 @@ def get_forms(species, issfs, forms, intergrades):
 def get_color_mapping(sp_cell_df, gbif=None):
     def _average_and_adjust(parents, infraspecies):
         avg = average_hues([ssp_hues[parent] for parent in parents])
-        start = avg
         amt_change = 0
         # Change any that look too similar to others
         while any(is_color_too_similar(avg, h2) for h2 in ssp_hues.values()):
@@ -624,9 +551,6 @@ def get_color_mapping(sp_cell_df, gbif=None):
         
     for form, parents in form_to_p.items():
         ssp_hues[form] = _average_and_adjust(parents, form)
-#         ssp_hues[form] = average_hues([ssp_hues[parent] for parent in parents])
-    
-    
 
     # Convert hues to vibrant colors
     ssp_colors = {ssp: hue_to_hex_vibrant(hue) for ssp, hue in ssp_hues.items()}
@@ -720,9 +644,6 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
         percentages = round(percentages, 0).mask((percentages > 0) & (percentages <= 0.5), 0.4)
         percentages_dict = percentages.to_dict()
         
-        # Calculate total reports across all subspecies for each cell
-        total_reports = row[subspp].sum()
-
         # Precompute tooltip text showing only subspecies with nonzero percentages
         percentages_dict_ordered = pd.DataFrame(percentages_dict, index=['pct']).T.query('pct > 0')['pct'].sort_values(ascending=False).to_dict()
         
@@ -795,7 +716,6 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
         map.options["worldCopyJump"] = False
     else:
         geojson_result = split_at_dateline(geojson_result)
-    #geojson_result = adjust_longitudes(json.loads(geojson_result))
 
     # Reduce precision to 3 digits (111 meters) 
     geojson_result = reduce_precision(geojson_result, precision=3)
@@ -965,22 +885,14 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
     string_so_far = map.get_root().render()
     return string_so_far, map
     
+# Good species to test with ONLY_SPECIES:
+# - Leucosticte tephrocotis (Gray-crowned Rosy-Finch): Aleutians
+# - Zonotrichia leucophrys (White-crowned Sparrow): intergrade color almost identical to another color
+# - Acanthis flammea (Redpoll): weird intergrade situation
+# - Coccothraustes vespertinus (Evening Grosbeak): labels
+# - Junco hyemalis, Columba livia, Larus glaucoides, Branta bernicla, Buteo jamaicensis, Saxicola maurus,
+#   Chroicocephalus novaehollandiae, Columba vitiensis, Aplonis tabuensis
 for idx, species in ProgIter(enumerate(only_species or spp_with_infras[start_idx:end_idx])):
-# species below are all good examples
-#for idx, species in ProgIter(enumerate(spp_with_infras)):
-#for idx, species in ProgIter(enumerate(['Branta bernicla'])): #Brant
-#for idx, species in ProgIter(enumerate(['Aplonis tabuensis'])):
-#for idx, species in ProgIter(enumerate(['Larus glaucoides'])): #GLGU
-#for idx, species in ProgIter(enumerate(['Chroicocephalus novaehollandiae'])): #Silver Gull
-#for idx, species in ProgIter(enumerate(['Columba livia'])): #ROPI
-#for idx, species in ProgIter(enumerate(['Zonotrichia leucophrys'])): #WCSP good example of intergrade color being almost identical to another color
-#for idx, species in ProgIter(enumerate(['Junco hyemalis'])): #DEJU
-#for idx, species in ProgIter(enumerate(['Saxicola maurus'])): # Siberian stonechat
-#for idx, species in ProgIter(enumerate(['Buteo jamaicensis'])):
-#for idx, species in ProgIter(enumerate(['Columba vitiensis'])):
-#for idx, species in ProgIter(enumerate(['Leucosticte tephrocotis'])): #GCRF, good example for Aleutians
-#for idx, species in ProgIter(enumerate(['Coccothraustes vespertinus'])): #EVGR, good example for labels
-#for idx, species in ProgIter(enumerate(['Acanthis flammea'])): #Redpoll, good example of weird intergrade situation
     subspp_colors = None
     print("\nMapping", species)
     common_name = taxonomy[taxonomy['SCI_NAME'] == species].PRIMARY_COM_NAME.values[0]
@@ -1011,7 +923,6 @@ for idx, species in ProgIter(enumerate(only_species or spp_with_infras[start_idx
         if sp_cell_df[sp_cell_df.columns[1:]].sum().sum() == 0:
             print("No subspecies reported, so the map is all gray")
 
-        subspecies = sp_cell_df.columns[1:]
         if resolution == 3 or subspp_colors == None:
             subspp_colors, sorted_issfs, sorted_forms, sorted_intergrades = get_color_mapping(sp_cell_df, gbif)
         if gbif and palette_inputs:
