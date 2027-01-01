@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from functools import reduce
+from functools import lru_cache, reduce
 import os
 import pickle
 import shutil
@@ -586,7 +586,8 @@ def get_color_mapping(sp_cell_df, gbif=None):
 
     return ssp_colors, sorted_issfs, sorted_forms, sorted_intergrades
 
-def get_ssp_common_name(species, subsp, taxonomy=taxonomy):
+@lru_cache(None) # Every hexagon asks for the same few names, and searching the taxonomy is slow
+def get_ssp_common_name(species, subsp):
     # Look up the PRIMARY_COM_NAME for the subspecies
     subsp_names = taxonomy[taxonomy['SCI_NAME'] == f"{species} {subsp}"].PRIMARY_COM_NAME.values
     if len(subsp_names) == 0: # Not reportable on eBird
@@ -615,7 +616,7 @@ def reduce_precision(geojson_data, precision):
     return geojson_data
 
 def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_forms, sorted_intergrades, taxonomy=taxonomy, gbif=None):
-    """Creates a choropleth map given species data."""
+    """Creates a choropleth map given species data. Returns its HTML."""
     
     f = folium.Figure()
     map = folium.Map(location=[47, -122], zoom_start=5, 
@@ -882,8 +883,7 @@ def choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_
     fit.options["animate"] = False  # an animation can get lost while the page loads
     map.add_child(fit)
 
-    string_so_far = map.get_root().render()
-    return string_so_far, map
+    return map.get_root().render()
     
 # Good species to test with ONLY_SPECIES:
 # - Leucosticte tephrocotis (Gray-crowned Rosy-Finch): Aleutians
@@ -928,8 +928,7 @@ for idx, species in ProgIter(enumerate(only_species or spp_with_infras[start_idx
         if gbif and palette_inputs:
             break
             
-        map_string, m = choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_forms, sorted_intergrades, gbif=gbif)
+        map_string = choropleth_map(sp_cell_df, common_name, subspp_colors, sorted_issfs, sorted_forms, sorted_intergrades, gbif=gbif)
         map_filename = maps_dir.joinpath(f"{species.replace(' ', '-')}_{resolution}.html")
-        m.save(map_filename)
         with open(map_filename, 'w') as f:
             f.write(map_string)
